@@ -380,7 +380,7 @@ p{margin:0;max-width:68ch}
   .foot{min-height:0;padding:56px var(--m) 96px}
   .foot .cols{margin-top:36px}
   .foot .links{margin-top:28px}
-  .why .statement .w{opacity:1!important}
+  .why .statement .w{display:inline-block}
 }
 @media (prefers-reduced-motion:reduce){
   .btn--xl::before,.btn--xl::after,.btn--xl svg,.twinkle,.target .dot,.stories i::after,.funnel em,.stories i,.face .mark,.face .ring,.face .stk,.poster img{animation:none!important}
@@ -605,7 +605,7 @@ stages.forEach(b => b.addEventListener('click', () => {
     if (!on && window.gsap) gsap.set(x.querySelector('.bar'), { scaleX: 0 });
   });
   if (mob) {
-    gsap.set(flip, { y: 0 });
+    gsap.set(flip, { clearProps: 'transform' });
     flip.forEach((e, i) => { const d = y0[i] - e.getBoundingClientRect().top; if (Math.abs(d) > 1) gsap.fromTo(e, { y: d }, { y: 0, duration: .5, ease: 'power3.out', force3D: true, clearProps: 'transform' }); });
   }
   animStage(b);
@@ -708,6 +708,7 @@ if (window.gsap && window.ScrollTrigger && !reduce) {
   /* why: words light up as you read, target turns */
   ScrollTrigger.config({ ignoreMobileResize: true });
   if (!matchMedia('(max-width:900px)').matches) gsap.to('#statement .w', { opacity: 1, stagger: .05, ease: 'none', scrollTrigger: { trigger: '#statement', start: 'top 80%', end: 'bottom 45%', scrub: true } });
+  else gsap.fromTo('#statement .w', { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: .6, stagger: .07, ease: 'power3.out', scrollTrigger: { trigger: '#statement', start: 'top 85%', once: true } });
   gsap.fromTo('#rings', { rotate: -25 }, { rotate: 20, ease: 'none', scrollTrigger: { trigger: '.why', start: 'top bottom', end: 'bottom top', scrub: true } });
   gsap.from('.target', { xPercent: 30, opacity: 0, duration: 1.2, ease: 'power3.out', scrollTrigger: { trigger: '.why', start: 'top 70%', once: true } });
 
