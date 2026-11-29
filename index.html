@@ -248,7 +248,7 @@ p{margin:0;max-width:68ch}
 .chip.on{background:var(--brown);color:var(--cream)}
 .mcta{border-radius:999px;display:none;position:fixed;left:12px;right:12px;bottom:12px;z-index:55;min-height:58px;align-items:center;justify-content:center;gap:10px;background:var(--mustard);color:var(--brown);font:800 17px/1 var(--f-text);text-decoration:none;transition:transform .35s var(--ease),opacity .35s}
 .mcta svg{width:18px;height:18px}
-.mcta.hide{transform:translateY(130%);opacity:0}
+.mcta{transition:transform .8s cubic-bezier(.22,1,.36,1),opacity .7s ease!important}.mcta.hide{transform:translateY(140%);opacity:0}
 .btn--dm{margin-top:24px;min-height:72px;padding:0 36px;font-size:clamp(19px,1.5vw,23px);width:100%;max-width:460px;justify-content:center}
 .code{margin-top:18px;font:600 var(--s-t)/1.4 var(--f-text)}
 .code a{font-weight:800;text-decoration:underline;text-underline-offset:3px}
@@ -317,7 +317,7 @@ p{margin:0;max-width:68ch}
   .row .s1,.row .s3{display:none}
   .mcta{border-radius:999px;display:none;position:fixed;left:12px;right:12px;bottom:12px;z-index:55;min-height:58px;align-items:center;justify-content:center;gap:10px;background:var(--mustard);color:var(--brown);font:800 17px/1 var(--f-text);text-decoration:none;transition:transform .35s var(--ease),opacity .35s}
 .mcta svg{width:18px;height:18px}
-.mcta.hide{transform:translateY(130%);opacity:0}
+.mcta{transition:transform .8s cubic-bezier(.22,1,.36,1),opacity .7s ease!important}.mcta.hide{transform:translateY(140%);opacity:0}
 .btn--dm{max-width:none}
   .mcta{display:flex}
   .foot .places,.foot .links{grid-column:1/13}
@@ -595,7 +595,7 @@ const msg = () => `Привет! Я ${pick.who}, хочу ${pick.goal}. Пишу
 const toDM = async () => { try { await navigator.clipboard.writeText(msg()); note.innerHTML = 'Сообщение скопировано. Вставьте его в директ и отправьте.'; } catch { note.textContent = 'Напишите в директ: ' + msg(); } };
 $('#dm').addEventListener('click', toDM);
 $('#mcta').addEventListener('click', toDM);
-const mcta = $('#mcta'), seen = new Set(); const mio = new IntersectionObserver(es => { es.forEach(en => en.isIntersecting ? seen.add(en.target) : seen.delete(en.target)); mcta.classList.toggle('hide', seen.size > 0); }); [$('.hero'), $('#move'), $('.foot')].forEach(el => el && mio.observe(el));
+const mcta = $('#mcta'), seen = new Set(); const mio = new IntersectionObserver(es => { es.forEach(en => en.isIntersecting ? seen.add(en.target) : seen.delete(en.target)); mcta.classList.toggle('hide', seen.size > 0); }, { rootMargin: '0px 0px -35% 0px' }); [$('.hero'), $('#move'), $('.foot')].forEach(el => el && mio.observe(el));
 document.fonts && document.fonts.ready.then(() => draw('', false)); draw('', false);
 
 /* magnetic buttons */
