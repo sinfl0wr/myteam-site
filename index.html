@@ -91,6 +91,8 @@ p{margin:0;max-width:68ch}
 /* HERO */
 .hero{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:0;height:100svh;min-height:640px;padding:0;background:var(--night)}
 .panel{grid-column:1/13;position:relative;overflow:hidden;background-color:var(--night);border-radius:0;isolation:isolate}
+/* верх: зерно плавно уходит в гладкий #342B24 — нет шва с зоной оттяжки (зеркало .foot::after) */
+.panel::before{content:"";position:absolute;left:0;right:0;top:0;height:140px;z-index:-1;pointer-events:none;background:linear-gradient(#342B24 15%,rgba(52,43,36,0))}
 .glow{position:absolute;border-radius:50%;pointer-events:none;z-index:-1;filter:blur(10px)}
 .glow--a{/* taste-skill-ignore: brand glow from the carousel */width:85vmax;height:85vmax;left:42%;top:30%;translate:-50% -50%;background:radial-gradient(closest-side,rgba(232,176,74,.55),rgba(232,176,74,.12) 55%,transparent 72%)}
 .glow--b{/* taste-skill-ignore: brand glow */width:50vmax;height:50vmax;left:88%;top:90%;translate:-50% -50%;background:radial-gradient(closest-side,rgba(217,101,59,.35),transparent 70%)}
