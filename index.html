@@ -222,7 +222,7 @@ p{margin:0;max-width:68ch}
 .clients h3{font:700 var(--s-st)/1 var(--f-display);text-transform:uppercase;letter-spacing:0}
 .clients p{margin-top:6px;font-size:var(--s-t);line-height:1.5}
 .dance{grid-column:8/13;grid-row:2/4;align-self:center;justify-self:end;width:min(42vw,620px);margin-right:-2vw;aspect-ratio:1380/1412}
-.dance .art{width:100%;height:100%;object-fit:contain}
+.dance .art{width:100%;height:100%;object-fit:contain;will-change:transform}
 
 /* HOW — sand */
 .how{background-color:var(--sand);color:var(--brown)}
@@ -382,6 +382,7 @@ p{margin:0;max-width:68ch}
   .foot .cols{margin-top:36px}
   .foot .links{margin-top:28px}
   .why .statement .w{display:inline-block}
+  .why .statement{font-weight:500}.why .statement .a{font-weight:800}
 }
 @media (prefers-reduced-motion:reduce){
   .btn--xl::before,.btn--xl::after,.btn--xl svg,.twinkle,.target .dot,.stories i::after,.funnel em,.stories i,.face .mark,.face .ring,.face .stk,.poster img{animation:none!important}
@@ -430,9 +431,9 @@ p{margin:0;max-width:68ch}
   <section class="ch why" id="why" data-ink="#2B1E16" data-bg="#E8B04A">
     <div class="grid">
       <h2 data-rise>Сильного не видно</h2>
-      <p class="statement" id="statement" data-lines="Хороший продукт ещё не деньги.|Зарабатывает тот, кого замечают первым.">Хороший продукт ещё не деньги.<br>Зарабатывает тот, кого замечают первым.</p>
+      <p class="statement" id="statement" data-lines="Хороший продукт / *ещё не деньги.*|Зарабатывает тот, / *кого замечают первым.*">Хороший продукт ещё не деньги.<br>Зарабатывает тот, кого замечают первым.</p>
       <p class="after d" data-rise>Можно быть лучшим в своём деле, и об этом <em>никто не узнает</em>.<br>Наша работа в том, чтобы <strong>первыми заметили вас</strong>:<br>в ленте, в голове у клиента и в отчёте о продажах.</p>
-      <p class="after m" data-rise>Можно быть лучшим в своём деле, и об этом <em>никто не узнает</em>.<br>Мы делаем так, чтобы <strong>первыми заметили вас</strong>.</p>
+      <p class="after m" data-rise>Можно быть лучшим в своём деле, <br>и об этом <em>никто не узнает</em>.<br>Мы делаем так, <br>чтобы <strong>первыми заметили вас</strong>.</p>
     </div>
     <div class="target" aria-hidden="true"><svg id="rings" viewBox="0 0 600 600"><use href="#target"/></svg><span class="dot"></span></div>
   </section>
@@ -503,7 +504,7 @@ p{margin:0;max-width:68ch}
         <li><div class="top"><span class="b" style="color:var(--cream)"><svg aria-hidden="true"><use href="#mark"/></svg></span><h3>Предприниматели</h3></div><p><strong>Строим личный бренд основателя:</strong><br>имя, которое приводит <em>клиентов и партнёров</em> в бизнес.</p>
           <ul><li>Позиционирование и образ</li><li>Контент от первого лица</li><li>Заявки в бизнес через личный бренд</li></ul></li>
       </ul>
-      <div class="dance"><img class="art" id="danceArt" src="assets/circle-cream.webp" width="1380" height="1412" alt="Хоровод: люди держатся за руки по кругу" loading="lazy"></div>
+      <div class="dance"><img class="art" id="danceArt" src="assets/circle-cream.webp" srcset="assets/circle-cream-690.webp 690w, assets/circle-cream.webp 1380w" sizes="(max-width:900px) 88vw, 42vw" width="1380" height="1412" alt="Хоровод: люди держатся за руки по кругу" loading="lazy"></div>
     </div>
   </section>
 
@@ -581,7 +582,8 @@ $('#track').innerHTML = unit + unit + unit + unit;
 
 /* statement words */
 const st = $('#statement');
-st.innerHTML = st.dataset.lines.split('|').map(l => l.split(' ').map(w => `<span class="w">${w}</span>`).join(' ')).join('<br>');
+/* в data-lines: «/» — перенос только на телефоне, *слово* — акцент */
+st.innerHTML = st.dataset.lines.split('|').map(l => { let acc = false; return l.split(' ').map(w => { if (w === '/') return '<br class="mb">'; const open = w.startsWith('*'); if (open) acc = true; const a = acc; if (w.endsWith('*')) acc = false; return `<span class="w${a ? ' a' : ''}">${w.replace(/\*/g, '')}</span>`; }).join(' '); }).join('<br>');
 
 /* accordion with motion */
 if ('IntersectionObserver' in window) { const vo = new IntersectionObserver(es => es.forEach(en => en.target.classList.toggle('off', !en.isIntersecting)), { rootMargin: '100px 0px' }); $$('main>section, body>section, .foot, .marquee').forEach(el => vo.observe(el)); }
@@ -748,7 +750,7 @@ if (window.gsap && window.ScrollTrigger && !reduce) {
   ScrollTrigger.create({ trigger: '#hands', start: 'top bottom', end: 'bottom top', onToggle: self => self.isActive ? hs.resume() : hs.pause() });
 
   /* who: the circle dances with the scroll */
-  gsap.fromTo('#danceArt', { rotate: -30 }, { rotate: 30, ease: 'none', scrollTrigger: { trigger: '.who', start: 'top bottom', end: 'bottom top', scrub: true } });
+  gsap.fromTo('#danceArt', { rotate: -30 }, { rotate: 30, ease: 'none', force3D: true, scrollTrigger: { trigger: '.who', start: 'top bottom', end: 'bottom top', scrub: .6 } });
 
   /* how: stages slide in */
   gsap.from('.stage', { yPercent: 30, opacity: 0, duration: .8, stagger: .07, ease: 'power3.out', scrollTrigger: { trigger: '#acc', start: 'top 80%', once: true } });
