@@ -248,6 +248,8 @@ p{margin:0;max-width:68ch}
 .chip.on{background:var(--brown);color:var(--cream)}
 .mcta{border-radius:999px;display:none;position:fixed;left:12px;right:12px;bottom:12px;z-index:55;min-height:58px;align-items:center;justify-content:center;gap:10px;background:var(--mustard);color:var(--brown);font:800 17px/1 var(--f-text);text-decoration:none;transition:transform .35s var(--ease),opacity .35s}
 .mcta svg{width:18px;height:18px}
+.mcta{animation:mpulse 2s ease-out infinite}.mcta.hide{animation:none}
+@keyframes mpulse{0%{box-shadow:0 0 0 0 rgba(232,176,74,.75)}70%{box-shadow:0 0 0 16px rgba(232,176,74,0)}100%{box-shadow:0 0 0 0 rgba(232,176,74,0)}}
 .mcta{transition:transform .8s cubic-bezier(.22,1,.36,1),opacity .7s ease!important}.mcta.hide{transform:translateY(140%);opacity:0}
 .btn--dm{margin-top:24px;min-height:72px;padding:0 36px;font-size:clamp(19px,1.5vw,23px);width:100%;max-width:460px;justify-content:center}
 .code{margin-top:18px;font:600 var(--s-t)/1.4 var(--f-text)}
