@@ -295,10 +295,7 @@ p{margin:0;max-width:68ch}
   .word{font-size:clamp(64px,20vw,200px)}
 }
 @media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation:none!important;transition-duration:.01ms!important}
-  .why .statement .w{opacity:1}
-  .hl{background-color:var(--mustard);color:var(--brown)}
-  .hline{opacity:1}
+  .twinkle,.target .dot,.stories i::after,.funnel em{animation:none!important}
 }
 </style>
 </head>
@@ -482,7 +479,7 @@ p{margin:0;max-width:68ch}
 <script src="vendor/lenis.min.js"></script>
 <script>
 {
-const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const reduce = false; /* scroll-driven motion is user-controlled; looping effects are still disabled in CSS under reduced motion */
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
 /* marquee content */
