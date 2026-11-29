@@ -155,7 +155,7 @@ p{margin:0;max-width:68ch}
 .model{background-color:var(--brown);color:var(--cream);overflow:hidden;isolation:isolate;padding-bottom:0}
 .model .glow--a{left:50%;top:78%;width:110vmax;height:110vmax}
 .model h2{grid-column:1/13;font-size:min(var(--s-l),8.4vw)}
-.model .story{grid-column:1/13;margin-top:clamp(40px,5vw,72px);columns:2;column-gap:clamp(24px,3vw,48px);font:600 var(--s-h)/1.4 var(--f-text);color:var(--cream)}
+.model .story{grid-column:1/10;max-width:64ch;margin-top:clamp(40px,5vw,72px);font:600 var(--s-h)/1.4 var(--f-text);color:var(--cream)}
 .model .story p+p{margin-top:.8em}
 .hl{background-color:transparent;color:inherit;padding:0 .12em;-webkit-box-decoration-break:clone;box-decoration-break:clone;transition:background-color .6s var(--ease),color .6s}
 .is-lit .hl{background-color:var(--mustard);color:var(--brown)}
@@ -389,15 +389,11 @@ p{margin:0;max-width:68ch}
 
   <section class="ch who" id="who" data-ink="#1F1610" data-bg="#7E9C82">
     <div class="grid">
-      <div class="head" data-rise><h2>С кем работаем</h2><span class="count">6 направлений</span></div>
-      <p class="say" data-rise>Только с медиаличностями. Мы продюсируем людей, а не компании: ваше имя и есть бренд.</p>
+      <div class="head" data-rise><h2>С кем работаем</h2></div>
+      <p class="say" data-rise>С блогерами и предпринимателями. Мы продюсируем людей, а не компании: ваше имя и есть бренд.</p>
       <ul class="clients" data-stagger>
-        <li><span class="b" style="color:var(--cream)"><svg aria-hidden="true"><use href="#mark"/></svg></span><div><h3>Эксперты</h3><p>Психологи, коучи, нутрициологи, преподаватели. Превращаем знания в продукт и поток заявок.</p></div></li>
-        <li><span class="b" style="color:var(--cream)"><svg aria-hidden="true"><use href="#mark"/></svg></span><div><h3>Блогеры</h3><p>Монетизация аудитории: свой продукт вместо разовых интеграций.</p></div></li>
-        <li><span class="b" style="color:var(--cream)"><svg aria-hidden="true"><use href="#mark"/></svg></span><div><h3>Предприниматели</h3><p>Личный бренд основателя: имя, которое приводит клиентов и партнёров.</p></div></li>
-        <li><span class="b" style="color:var(--cream)"><svg aria-hidden="true"><use href="#mark"/></svg></span><div><h3>Спикеры</h3><p>Выступления, подкасты и медийность, которые превращаются в продажи.</p></div></li>
-        <li><span class="b" style="color:var(--cream)"><svg aria-hidden="true"><use href="#mark"/></svg></span><div><h3>Артисты</h3><p>Музыканты, актёры, творческие люди. Аудитория, которая покупает, а не только смотрит.</p></div></li>
-        <li><span class="b" style="color:var(--cream)"><svg aria-hidden="true"><use href="#mark"/></svg></span><div><h3>Спортсмены</h3><p>Медийный образ, контент и собственные продукты вне соревнований.</p></div></li>
+        <li><span class="b" style="color:var(--cream)"><svg aria-hidden="true"><use href="#mark"/></svg></span><div><h3>Блогеры</h3><p>Монетизируем аудиторию: свой продукт, воронка и продажи вместо разовых интеграций.</p></div></li>
+        <li><span class="b" style="color:var(--cream)"><svg aria-hidden="true"><use href="#mark"/></svg></span><div><h3>Предприниматели</h3><p>Строим личный бренд основателя: имя, которое приводит клиентов и партнёров в бизнес.</p></div></li>
       </ul>
       <div class="dance"><img class="art" id="danceArt" src="assets/circle-cream.webp" width="1236" height="1077" alt="Хоровод: люди держатся за руки по кругу" loading="lazy"></div>
     </div>
@@ -471,7 +467,7 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
 /* marquee content */
-const kinds = ['Эксперты', 'Блогеры', 'Предприниматели', 'Спикеры', 'Артисты', 'Спортсмены'];
+const kinds = ['Блогеры', 'Предприниматели', 'Личные бренды'];
 const unit = kinds.map(k => `<span>${k}</span><svg aria-hidden="true"><use href="#star"/></svg>`).join('');
 $('#track').innerHTML = unit + unit + unit + unit;
 
