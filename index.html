@@ -31,7 +31,8 @@
 html{scroll-padding-top:72px;-webkit-text-size-adjust:100%}
 html.lenis,html.lenis body{height:auto}
 .lenis.lenis-smooth{scroll-behavior:auto!important}
-html{overflow-x:hidden;overscroll-behavior-x:none;background:var(--night) var(--grain)}
+html{overflow-x:hidden;overscroll-behavior-x:none;background-color:#342B24}
+.nsaf .tbar{display:none!important}
 body{margin:0;background:var(--night) var(--grain);color:var(--cream);font:400 var(--s-b)/1.55 var(--f-text);overflow-x:clip;-webkit-font-smoothing:antialiased}
 img{display:block;max-width:100%;height:auto}
 a{color:inherit}
@@ -379,6 +380,7 @@ p{margin:0;max-width:68ch}
 </svg>
 
 <div class="curtain" id="curtain" aria-hidden="true"></div>
+<script>if(/CriOS|FxiOS|EdgiOS|OPiOS|YaBrowser|GSA\//.test(navigator.userAgent))document.documentElement.classList.add('nsaf')</script>
 <div class="tbar" id="tbar" aria-hidden="true"></div>
 <header class="hdr" id="hdr">
   <a class="brand" href="#top" aria-label="MyTeam — наверх"><svg aria-hidden="true"><use href="#mark"/></svg>MyTeam</a>
