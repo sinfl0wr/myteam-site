@@ -103,7 +103,7 @@ p{margin:0;max-width:68ch}
 .why h2{grid-column:1/9;font-size:var(--s-l)}
 .why .statement{grid-column:1/8;margin-top:clamp(32px,4vw,56px);font:800 var(--s-st)/1.2 var(--f-text);letter-spacing:-.01em}
 .why .statement .w{opacity:.18;transition:opacity .2s}
-.why .after{grid-column:1/7;margin-top:28px;font-size:var(--s-b);max-width:46ch}
+.why .after{grid-column:1/8;margin-top:28px;font-size:var(--s-b);max-width:none}
 .target{position:absolute;right:-6vw;top:50%;width:min(46vw,640px);translate:0 -50%}
 .target svg{display:block;width:100%;height:auto;color:var(--brown)}
 .target .dot{position:absolute;left:50%;top:50%;width:12%;aspect-ratio:1;translate:-50% -50%;background:var(--terra);border-radius:50%;animation:pulse 2.4s ease-in-out infinite}
@@ -160,9 +160,13 @@ p{margin:0;max-width:68ch}
 .hl{background-color:transparent;color:inherit;padding:0 .12em;-webkit-box-decoration-break:clone;box-decoration-break:clone;transition:background-color .6s var(--ease),color .6s}
 .is-lit .hl{background-color:var(--mustard);color:var(--brown)}
 .is-lit .hl:nth-of-type(2){transition-delay:.25s}.is-lit .hl:nth-of-type(3){transition-delay:.5s}
-.hands{position:relative;margin:clamp(48px,6vw,96px) calc(var(--m)*-1) 0;height:min(60vw,760px)}
-.hands .art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center bottom}
-.hands .spark{left:46.5%;top:38%;--sz:clamp(70px,9vw,140px);translate:-50% -50%}
+.hands{position:relative;margin:clamp(48px,6vw,96px) calc(var(--m)*-1) 0;height:100svh;overflow:hidden;display:grid;place-items:center}
+.hbox{position:relative;width:min(100%,calc(100svh*1740/1020));aspect-ratio:1740/1020}
+.hands .art{position:absolute;inset:0;width:100%;height:100%}
+.half.l{clip-path:inset(0 52.6% 0 0)}.half.r{clip-path:inset(0 0 0 47.4%)}
+.burst{position:absolute;left:47.4%;top:46.8%;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;background:var(--sage);transform:scale(0);pointer-events:none;z-index:3}
+.hline{position:absolute;left:0;right:0;bottom:8%;text-align:center;font:700 var(--s-l)/.95 var(--f-display);text-transform:uppercase;color:var(--cream);max-width:none;opacity:0;z-index:2}
+.hands .spark{left:47.4%;top:46.8%;--sz:clamp(70px,9vw,140px);translate:-50% -50%;z-index:2}
 
 /* WHO — sage */
 .who{background-color:var(--sage);color:var(--night);overflow:hidden}
@@ -170,14 +174,21 @@ p{margin:0;max-width:68ch}
 .who h2{font-size:var(--s-l)}
 .who .count{font:800 var(--s-t)/1.2 var(--f-text);white-space:nowrap}
 .who .say{grid-column:1/7;margin-top:24px;font:800 var(--s-st)/1.25 var(--f-text)}
-.clients{grid-column:1/8;margin-top:clamp(48px,6vw,88px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:64px;row-gap:40px;list-style:none;padding:0}
-.clients li{display:grid;grid-template-columns:56px 1fr;gap:18px;align-items:start}
+.clients{grid-column:1/8;margin-top:clamp(40px,5vw,72px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;list-style:none;padding:0}
+.clients li{display:flex;flex-direction:column;gap:22px;padding:clamp(24px,2.4vw,36px);background:rgba(31,22,16,.1);min-height:440px;transition:background .35s,transform .35s var(--ease)}
+.clients li:hover{background:rgba(31,22,16,.16);transform:translateY(-4px)}
+.clients .top{display:flex;align-items:center;gap:16px}
+.clients ul{list-style:none;padding:0;margin:auto 0 0;display:flex;flex-direction:column;gap:0}
+.clients ul li{display:block;min-height:0;padding:14px 0 0;background:none;font:600 var(--s-t)/1.4 var(--f-text);transform:none}
+.clients ul li:hover{background:none;transform:none}
+.clients ul li+li{margin-top:12px;box-shadow:none}
+.clients ul li::before{content:"";display:inline-block;width:.55em;height:.55em;margin-right:.6em;background:var(--night);rotate:45deg;translate:0 -1px}
 .clients .b{width:56px;height:56px;background:var(--night);display:grid;place-items:center;transition:transform .4s var(--ease),background .3s}
 .clients .b svg{width:34px;height:33px}
 .clients li:hover .b{transform:rotate(-8deg) scale(1.08);background:var(--brown)}
-.clients h3{font:800 var(--s-h)/1.25 var(--f-text);text-transform:none;letter-spacing:0}
+.clients h3{font:700 var(--s-st)/1 var(--f-display);text-transform:uppercase;letter-spacing:0}
 .clients p{margin-top:6px;font-size:var(--s-t);line-height:1.5}
-.dance{grid-column:8/13;grid-row:2/5;align-self:center;justify-self:end;width:min(42vw,620px);margin-right:-4vw;aspect-ratio:1236/1077}
+.dance{grid-column:8/13;grid-row:2/4;align-self:center;justify-self:end;width:min(42vw,620px);margin-right:-4vw;aspect-ratio:1236/1077}
 .dance .art{width:100%;height:100%;object-fit:contain}
 
 /* HOW — sand */
@@ -262,7 +273,7 @@ p{margin:0;max-width:68ch}
   .tile h3{font-size:18px}
   .who h2,.how h2{font-size:clamp(40px,11vw,88px)}
   .model .story{columns:1;font-size:var(--s-b)}
-  .hands{height:72vw}
+  .hands{height:auto;padding:24px 0 48px}.hands .hbox{width:100%}.hline{position:relative;bottom:auto;margin-top:20px;opacity:1;font-size:clamp(34px,9vw,56px)}
   .who .head{flex-direction:column;gap:10px}
   .who .say,.clients{grid-column:1/13}
   .clients{grid-template-columns:1fr;row-gap:28px}
@@ -287,6 +298,7 @@ p{margin:0;max-width:68ch}
   *,*::before,*::after{animation:none!important;transition-duration:.01ms!important}
   .why .statement .w{opacity:1}
   .hl{background-color:var(--mustard);color:var(--brown)}
+  .hline{opacity:1}
 }
 </style>
 </head>
@@ -332,8 +344,8 @@ p{margin:0;max-width:68ch}
   <section class="ch why" id="why" data-ink="#2B1E16" data-bg="#E8B04A">
     <div class="grid">
       <h2 data-rise>Сильного не видно</h2>
-      <p class="statement" id="statement">Хороший продукт ещё не деньги. Зарабатывает тот, кого замечают первым.</p>
-      <p class="after" data-rise>Можно быть лучшим в своём деле, и об этом никто не узнает. Наша работа в том, чтобы первыми заметили вас: в ленте, в голове у клиента и в отчёте о продажах.</p>
+      <p class="statement" id="statement" data-lines="Хороший продукт ещё не деньги.|Зарабатывает тот, кого замечают первым.">Хороший продукт ещё не деньги.<br>Зарабатывает тот, кого замечают первым.</p>
+      <p class="after" data-rise>Можно быть лучшим в своём деле, и об этом никто не узнает. Наша работа в том, чтобы первыми заметили вас:<br>в ленте, в голове у клиента и в отчёте о продажах.</p>
     </div>
     <div class="target" aria-hidden="true"><svg id="rings" viewBox="0 0 600 600"><use href="#target"/></svg><span class="dot"></span></div>
   </section>
@@ -381,9 +393,14 @@ p{margin:0;max-width:68ch}
         <p>Мы верим в <span class="hl">совместный рост</span> и крепкое партнёрство. Поэтому строим не просто рекламу, а процессы, которые конвертируются в деньги. Каждый кейс для нас — <span class="hl">личный успех или провал</span>.</p>
       </div>
     </div>
-    <div class="hands">
-      <img class="art" id="handsArt" src="assets/hands-cream.webp" width="1740" height="1020" alt="Две руки тянутся друг к другу, между ними вспыхивает звезда" loading="lazy">
-      <span class="spark" id="handSpark" style="color:var(--cream)"><svg><use href="#star"/></svg></span>
+    <div class="hands" id="hands">
+      <div class="hbox" id="hbox">
+        <img class="art half l" src="assets/hands-cream.webp" width="1740" height="1020" alt="Две руки тянутся друг к другу, между ними вспыхивает звезда" loading="lazy">
+        <img class="art half r" src="assets/hands-cream.webp" width="1740" height="1020" alt="" aria-hidden="true" loading="lazy">
+        <span class="spark" id="handSpark" style="color:var(--cream)" aria-hidden="true"><svg><use href="#star"/></svg></span>
+        <span class="burst" id="burst" aria-hidden="true"></span>
+      </div>
+      <p class="hline" id="hline">Вы приносите себя.<br>Мы — команду.</p>
     </div>
   </section>
 
@@ -392,8 +409,10 @@ p{margin:0;max-width:68ch}
       <div class="head" data-rise><h2>С кем работаем</h2></div>
       <p class="say" data-rise>С блогерами и предпринимателями. Мы продюсируем людей, а не компании: ваше имя и есть бренд.</p>
       <ul class="clients" data-stagger>
-        <li><span class="b" style="color:var(--cream)"><svg aria-hidden="true"><use href="#mark"/></svg></span><div><h3>Блогеры</h3><p>Монетизируем аудиторию: свой продукт, воронка и продажи вместо разовых интеграций.</p></div></li>
-        <li><span class="b" style="color:var(--cream)"><svg aria-hidden="true"><use href="#mark"/></svg></span><div><h3>Предприниматели</h3><p>Строим личный бренд основателя: имя, которое приводит клиентов и партнёров в бизнес.</p></div></li>
+        <li><div class="top"><span class="b" style="color:var(--cream)"><svg aria-hidden="true"><use href="#mark"/></svg></span><h3>Блогеры</h3></div><p>Монетизируем аудиторию: свой продукт, воронка и продажи вместо разовых интеграций.</p>
+          <ul><li>Свой продукт под вашу аудиторию</li><li>Прогревы и запуски</li><li>Продажи без потери доверия подписчиков</li></ul></li>
+        <li><div class="top"><span class="b" style="color:var(--cream)"><svg aria-hidden="true"><use href="#mark"/></svg></span><h3>Предприниматели</h3></div><p>Строим личный бренд основателя: имя, которое приводит клиентов и партнёров в бизнес.</p>
+          <ul><li>Позиционирование и образ</li><li>Контент от первого лица</li><li>Заявки в бизнес через личный бренд</li></ul></li>
       </ul>
       <div class="dance"><img class="art" id="danceArt" src="assets/circle-cream.webp" width="1236" height="1077" alt="Хоровод: люди держатся за руки по кругу" loading="lazy"></div>
     </div>
@@ -473,7 +492,7 @@ $('#track').innerHTML = unit + unit + unit + unit;
 
 /* statement words */
 const st = $('#statement');
-st.innerHTML = st.textContent.split(' ').map(w => `<span class="w">${w}</span>`).join(' ');
+st.innerHTML = st.dataset.lines.split('|').map(l => l.split(' ').map(w => `<span class="w">${w}</span>`).join(' ')).join('<br>');
 
 /* accordion with motion */
 const stages = $$('.stage');
@@ -581,8 +600,24 @@ if (window.gsap && window.ScrollTrigger && !reduce) {
 
   /* model: highlights, hands meet, spark */
   ScrollTrigger.create({ trigger: '#story', start: 'top 70%', once: true, onEnter: () => $('#story').classList.add('is-lit') });
-  gsap.fromTo('#handsArt', { scale: 1.18, yPercent: 8 }, { scale: 1, yPercent: 0, ease: 'none', scrollTrigger: { trigger: '.hands', start: 'top bottom', end: 'bottom bottom', scrub: true } });
-  gsap.fromTo('#handSpark', { scale: 0, rotate: -90 }, { scale: 1, rotate: 0, ease: 'none', scrollTrigger: { trigger: '.hands', start: 'top 70%', end: 'center center', scrub: true } });
+  const mm = gsap.matchMedia();
+  mm.add('(min-width: 901px)', () => {
+    const tl = gsap.timeline({ scrollTrigger: { trigger: '#hands', start: 'top top', end: '+=220%', pin: true, scrub: .8, anticipatePin: 1 } });
+    tl.fromTo('.half.l', { xPercent: -30 }, { xPercent: 0, ease: 'power2.inOut', duration: 1 }, 0)
+      .fromTo('.half.r', { xPercent: 30 }, { xPercent: 0, ease: 'power2.inOut', duration: 1 }, 0)
+      .fromTo('#hbox', { scale: 1.15 }, { scale: .92, ease: 'none', duration: 1.6 }, 0)
+      .fromTo('#handSpark', { scale: 0, rotate: -120 }, { scale: 1.4, rotate: 0, ease: 'back.out(2)', duration: .5 }, .8)
+      .fromTo('#hline', { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: .4 }, 1)
+      .to('#handSpark', { scale: 3, rotate: 90, duration: .4, ease: 'power2.in' }, 1.6)
+      .to('#burst', { scale: () => Math.hypot(innerWidth, innerHeight) / 18, duration: .7, ease: 'power3.in' }, 1.75)
+      .to('#hline', { opacity: 0, duration: .2 }, 1.9);
+    return () => {};
+  });
+  mm.add('(max-width: 900px)', () => {
+    gsap.fromTo('.half.l', { xPercent: -20 }, { xPercent: 0, ease: 'none', scrollTrigger: { trigger: '#hands', start: 'top bottom', end: 'center center', scrub: true } });
+    gsap.fromTo('.half.r', { xPercent: 20 }, { xPercent: 0, ease: 'none', scrollTrigger: { trigger: '#hands', start: 'top bottom', end: 'center center', scrub: true } });
+    gsap.fromTo('#handSpark', { scale: 0 }, { scale: 1, scrollTrigger: { trigger: '#hands', start: 'top 60%', end: 'center center', scrub: true } });
+  });
   gsap.to('#handSpark svg', { scale: 1.2, opacity: .7, duration: 1.4, yoyo: true, repeat: -1, ease: 'sine.inOut' });
 
   /* who: the circle dances with the scroll */
