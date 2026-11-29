@@ -31,6 +31,7 @@
 html{scroll-padding-top:72px;-webkit-text-size-adjust:100%}
 html.lenis,html.lenis body{height:auto}
 .lenis.lenis-smooth{scroll-behavior:auto!important}
+html{overflow-x:hidden;overscroll-behavior-x:none}
 body{margin:0;background:var(--night);color:var(--cream);font:400 var(--s-b)/1.55 var(--f-text);overflow-x:clip;-webkit-font-smoothing:antialiased}
 img{display:block;max-width:100%;height:auto}
 a{color:inherit}
@@ -611,7 +612,7 @@ function ink() {
   hdr.classList.toggle('is-solid', !cur.classList.contains('hero') || scrollY > 40);
   hdr.classList.toggle('on-mustard', String(bgC).toUpperCase() === '#E8B04A');
 }
-addEventListener('scroll', ink, { passive: true }); ink();
+addEventListener('scroll', () => { if (scrollX) scrollTo(0, scrollY); ink(); }, { passive: true }); ink(); if (scrollX) scrollTo(0, scrollY);
 
 if (window.gsap && window.ScrollTrigger && !reduce) {
   gsap.registerPlugin(ScrollTrigger);
