@@ -107,9 +107,6 @@ p{margin:0;max-width:68ch}
 .spark svg{width:100%;height:100%;overflow:visible}
 .twinkle{animation:twinkle 3.2s ease-in-out infinite}
 @keyframes twinkle{0%,100%{transform:scale(.85) rotate(0);opacity:.75}50%{transform:scale(1.12) rotate(12deg);opacity:1}}
-  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12h13M12 5l7 7-7 7' fill='none' stroke='black' stroke-width='2.4'/%3E%3C/svg%3E") center/contain no-repeat;
-          mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12h13M12 5l7 7-7 7' fill='none' stroke='black' stroke-width='2.4'/%3E%3C/svg%3E") center/contain no-repeat;
-  transform:translateX(-8px);opacity:0;transition:.35s var(--ease)}
 
 /* WHY — mustard */
 .why{background-color:var(--mustard);color:var(--brown);overflow:hidden}
@@ -342,6 +339,12 @@ p{margin:0;max-width:68ch}
   .tile p{margin-top:4px}
   .dance{width:62vw;margin:28px auto 0}
   .clients{row-gap:14px}
+  /* мобилка 3: без шапки, без белых рамок */
+  .hdr{display:none}
+  .hero{padding:0;background:var(--night)}
+  .panel{border-radius:0;padding-top:40px}
+  .how{padding-bottom:0}
+  .acc{margin-left:calc(var(--m)*-1);margin-right:calc(var(--m)*-1)}
   /* лёгкая мобилка 2 */
   .d,.dx{display:none}.m{display:block}
   .ch{min-height:0}
@@ -373,7 +376,7 @@ p{margin:0;max-width:68ch}
   <nav aria-label="Разделы">
     <a href="#why">Почему</a><a href="#what">Что делаем</a><a href="#model">Модель</a><a href="#who">С кем</a><a href="#how">Как работаем</a>
   </nav>
-  <a class="btn hdr-cta" href="#move">Твой ход</a>
+  <a class="btn hdr-cta" href="#move">Ваш ход</a>
 </header>
 
 <main id="top">
@@ -389,7 +392,7 @@ p{margin:0;max-width:68ch}
       <div class="hero-col">
         <h1><span class="ln"><span>Делаем сильных</span></span><span class="ln"><span>заметными</span></span></h1>
         <p class="hero-sub">MyTeam — продюсерский центр для медиаличностей.<br>Берём в команду личный бренд и строим всё, что нужно для продаж.</p>
-        <div class="hero-act"><a class="btn btn--xl mag" href="#move"><span>Твой ход</span> <svg aria-hidden="true"><use href="#arrow"/></svg></a><strong class="promise">Зарабатываем, когда<br>зарабатываете вы.</strong></div>
+        <div class="hero-act"><a class="btn btn--xl mag" href="#move"><span>Ваш ход</span> <svg aria-hidden="true"><use href="#arrow"/></svg></a><strong class="promise">Зарабатываем, когда<br>зарабатываете вы.</strong></div>
       </div>
     </div>
   </section>
@@ -494,7 +497,7 @@ p{margin:0;max-width:68ch}
       <div class="side s1" aria-hidden="true"><img src="assets/sticker-move.webp" width="540" height="663" alt="" loading="lazy"></div>
       <div class="act" data-rise>
         <div class="txt">
-          <h2>Твой ход</h2>
+          <h2>Ваш ход</h2>
           <p>Видите точки пересечения?<span class="dx"><br>Давайте обсудим идеи и найдём возможности для совместной реализации.</span></p>
           <div class="maker" id="maker">
             <p class="q">Кто вы?</p>
@@ -527,7 +530,7 @@ p{margin:0;max-width:68ch}
       <span>Instagram — лучший способ с нами связаться</span>
     </div>
     <nav class="links" aria-label="Разделы в подвале">
-      <a href="#why">Почему</a><a href="#what">Что делаем</a><a href="#model">Модель</a><a href="#who">С кем работаем</a><a href="#how">Как работаем</a><a href="#move">Твой ход</a>
+      <a href="#why">Почему</a><a href="#what">Что делаем</a><a href="#model">Модель</a><a href="#who">С кем работаем</a><a href="#how">Как работаем</a><a href="#move">Ваш ход</a>
     </nav>
   </div>
   <div class="legal"><span>© 2026 MyTeam. Продюсерский центр.</span><a href="#top">Наверх</a></div>
