@@ -578,6 +578,7 @@ async function storyPNG() {
   g.fillStyle = '#FBF6EC'; g.font = '600 38px Manrope'; g.fillText('продюсерский центр', W / 2, H - 236);
   return new Promise(res => c.toBlob(res, 'image/png'));
 }
+window.storyPNG = storyPNG;
 $('#story').addEventListener('click', async () => {
   const blob = await storyPNG(); const file = new File([blob], 'myteam-sticker.png', { type: 'image/png' });
   try { if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file] }); note.innerHTML = 'Выложите в сторис и отметьте <a href="https://ig.me/m/myteam.company" target="_blank" rel="noopener">@myteam.company</a>.'; return; } } catch (e) { if (e.name === 'AbortError') return; }
