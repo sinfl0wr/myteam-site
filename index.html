@@ -164,7 +164,18 @@ p{margin:0;max-width:68ch}
 .funnel b:nth-of-type(1){width:100%}.funnel b:nth-of-type(2){width:76%}.funnel b:nth-of-type(3){width:52%}.funnel b:nth-of-type(4){width:28%;background:var(--mustard)}
 .funnel em{position:absolute;top:-30px;width:12px;height:12px;border-radius:50%;background:var(--brown);animation:drop 2.6s linear infinite}
 .funnel em:nth-of-type(1){left:20%}.funnel em:nth-of-type(2){left:64%;animation-delay:-.9s}.funnel em:nth-of-type(3){left:42%;animation-delay:-1.7s}
+@keyframes sway{0%,100%{rotate:-1.6deg;translate:0 0}50%{rotate:1.6deg;translate:0 -5px}}
 @keyframes drop{0%{transform:translateY(0);opacity:0}10%{opacity:1}100%{transform:translateY(190px) translateX(var(--dx,0));opacity:0}}
+/* живые иконки услуг: каждая заметно двигается, как воронка */
+.face .mark{animation:bob 2.8s ease-in-out infinite}
+@keyframes bob{0%,100%{translate:0 0;rotate:0deg}50%{translate:0 -9%;rotate:-5deg}}
+.stories i{animation:popi 3.6s ease-in-out infinite}
+.stories i:nth-child(2){animation-delay:1.2s}.stories i:nth-child(3){animation-delay:2.4s}
+@keyframes popi{0%,40%,100%{transform:translateY(0) scale(1)}15%{transform:translateY(-14%) scale(1.1)}}
+.face .ring{animation:hit 2.4s ease-in-out infinite}
+@keyframes hit{0%,55%,100%{scale:1}65%{scale:.88}78%{scale:1.06}}
+.face .stk{animation:peel 3.2s ease-in-out infinite}
+@keyframes peel{0%,100%{rotate:-6deg;translate:0 0}50%{rotate:2deg;translate:0 -6%}}
 .face .ring{width:66%;height:auto;color:var(--cream)}
 .face .stk{width:84%;rotate:-6deg;/* taste-skill-ignore: paper sticker */filter:drop-shadow(0 14px 18px rgba(0,0,0,.25))}
 
@@ -353,6 +364,7 @@ p{margin:0;max-width:68ch}
   .hero{padding:0;background:var(--night)}
   .panel{border-radius:0;padding:calc(28px + var(--sat,env(safe-area-inset-top))) 20px calc(28px + var(--lvh,100lvh) - var(--svh,100svh) + var(--sab,env(safe-area-inset-bottom)));min-height:var(--lvh,100lvh)}
   .hero{min-height:var(--lvh,100lvh)}
+  .poster img{animation:sway 5s ease-in-out infinite;transform-origin:50% 0}
   .poster{width:min(56vw,300px,calc(var(--svh,100svh)*.3));margin-top:auto!important;margin-bottom:auto!important;padding:16px 0}
   .how{padding-bottom:0}
   .acc{margin-left:calc(var(--m)*-1);margin-right:calc(var(--m)*-1)}
@@ -369,7 +381,7 @@ p{margin:0;max-width:68ch}
   .why .statement .w{opacity:1!important}
 }
 @media (prefers-reduced-motion:reduce){
-  .btn--xl::before,.btn--xl::after,.btn--xl svg,.twinkle,.target .dot,.stories i::after,.funnel em{animation:none!important}
+  .btn--xl::before,.btn--xl::after,.btn--xl svg,.twinkle,.target .dot,.stories i::after,.funnel em,.stories i,.face .mark,.face .ring,.face .stk,.poster img{animation:none!important}
 }
 </style>
 </head>
@@ -727,7 +739,9 @@ if (window.gsap && window.ScrollTrigger && !reduce) {
   gsap.fromTo('.row .s3', { yPercent: -12 }, { yPercent: 12, ease: 'none', scrollTrigger: { trigger: '.move', start: 'top bottom', end: 'bottom top', scrub: true } });
 
   /* footer word rises */
-  gsap.from('.word span, .word svg', { yPercent: 40, opacity: 0, duration: 1.1, stagger: .1, ease: 'power4.out', scrollTrigger: { trigger: '.foot', start: 'top 80%', once: true } });
+  gsap.timeline({ scrollTrigger: { trigger: '.foot', start: 'top 80%', once: true } })
+    .from('.word span, .word svg', { yPercent: 40, opacity: 0, duration: 1.1, stagger: .1, ease: 'power4.out' })
+    .from('.foot .places>*, .foot .links a, .foot .legal>*', { y: 24, opacity: 0, duration: .7, stagger: .06, ease: 'power3.out' }, .35);
 
   addEventListener('load', () => ScrollTrigger.refresh());
 } else {
