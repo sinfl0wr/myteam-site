@@ -196,6 +196,7 @@ p{margin:0;max-width:68ch}
 .who .head{grid-column:1/13;display:flex;align-items:baseline;justify-content:space-between;gap:24px}
 .who h2{font-size:var(--s-l)}
 .who .count{font:800 var(--s-t)/1.2 var(--f-text);white-space:nowrap}
+.who .say em{font-style:italic}.mb{display:none}
 .who .say{grid-column:1/7;margin-top:24px;font:800 var(--s-st)/1.25 var(--f-text)}
 .clients{grid-column:1/8;margin-top:clamp(40px,5vw,72px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;list-style:none;padding:0}
 .clients li{display:flex;flex-direction:column;gap:22px;padding:clamp(24px,2.4vw,36px);background:rgba(31,22,16,.1);min-height:440px;transition:background .35s,transform .35s var(--ease)}
@@ -331,6 +332,22 @@ p{margin:0;max-width:68ch}
   .foot .places,.foot .links{grid-column:1/13}
   .foot .links{margin-top:40px}
   .word{font-size:clamp(64px,20vw,200px)}
+  /* лёгкая мобилка */
+  .mb{display:inline}
+  .swatches,.target,.clients ul,.sticker{display:none}
+  .hero-act{flex-direction:column;align-items:flex-start;gap:14px}
+  .promise{display:none}
+  .ch{padding:64px var(--m)}
+  .who .say{font-size:21px;line-height:1.35}
+  .tiles{grid-template-columns:1fr;row-gap:22px}
+  .tile{display:grid;grid-template-columns:76px 1fr;column-gap:16px;align-items:start}
+  .tile--wide{grid-column:auto;order:0}
+  .tile .face,.tile--wide .face{grid-row:1/3;width:76px;aspect-ratio:1}
+  .tile .face>*{max-width:70%;max-height:70%}
+  .tile h3{margin-top:0}
+  .tile p{margin-top:4px}
+  .dance{width:62vw;margin:28px auto 0}
+  .clients{row-gap:14px}
 }
 @media (prefers-reduced-motion:reduce){
   .btn--xl::before,.btn--xl::after,.btn--xl svg,.twinkle,.target .dot,.stories i::after,.funnel em{animation:none!important}
@@ -411,7 +428,7 @@ p{margin:0;max-width:68ch}
         </article>
         <article class="tile">
           <div class="face f-terra"><svg class="ring" viewBox="0 0 600 600" role="img" aria-label="Мишень: таргет и трафик"><use href="#target"/></svg></div>
-          <h3>Реклама</h3><p>Таргет и трафик, который считаем<br><strong>в заявках и деньгах</strong>, <em>а не в охватах</em>.</p>
+          <h3>Реклама</h3><p>Таргет и трафик, который считаем<br><strong>в заявках и деньгах</strong>, <br class="mb"><em>а не в охватах</em>.</p>
         </article>
         <article class="tile">
           <div class="face f-mustard"><img class="stk" src="assets/sticker-brand.webp" width="540" height="659" alt="Стикер со штрихкодом: BRAND + TEAM = $$$" loading="lazy"></div>
@@ -447,7 +464,7 @@ p{margin:0;max-width:68ch}
   <section class="ch who" id="who" data-ink="#1F1610" data-bg="#7E9C82">
     <div class="grid">
       <div class="head" data-rise><h2>С кем работаем</h2></div>
-      <p class="say" data-rise>С блогерами и предпринимателями.<br>Мы продюсируем людей, а не компании:<br>ваше имя и есть бренд.</p>
+      <p class="say" data-rise>С блогерами и предпринимателями.<br>Мы продюсируем <em>людей</em>, <br class="mb">а не компании:<br>ваше имя и есть бренд.</p>
       <ul class="clients" data-stagger>
         <li><div class="top"><span class="b" style="color:var(--cream)"><svg aria-hidden="true"><use href="#mark"/></svg></span><h3>Блогеры</h3></div><p><strong>Монетизируем аудиторию:</strong><br>свой продукт, воронка и продажи<br><em>вместо разовых интеграций</em>.</p>
           <ul><li>Свой продукт под вашу аудиторию</li><li>Прогревы и запуски</li><li>Продажи без потери доверия подписчиков</li></ul></li>
@@ -576,7 +593,7 @@ const msg = () => `Привет! Я ${pick.who}, хочу ${pick.goal}. Пишу
 const toDM = async () => { try { await navigator.clipboard.writeText(msg()); note.innerHTML = 'Сообщение скопировано. Вставьте его в директ и отправьте.'; } catch { note.textContent = 'Напишите в директ: ' + msg(); } };
 $('#dm').addEventListener('click', toDM);
 $('#mcta').addEventListener('click', toDM);
-const mcta = $('#mcta'), seen = new Set(); const mio = new IntersectionObserver(es => { es.forEach(en => en.isIntersecting ? seen.add(en.target) : seen.delete(en.target)); mcta.classList.toggle('hide', seen.size > 0); }); [$('#move'), $('.foot')].forEach(el => mio.observe(el));
+const mcta = $('#mcta'), seen = new Set(); const mio = new IntersectionObserver(es => { es.forEach(en => en.isIntersecting ? seen.add(en.target) : seen.delete(en.target)); mcta.classList.toggle('hide', seen.size > 0); }); [$('.hero'), $('#move'), $('.foot')].forEach(el => el && mio.observe(el));
 document.fonts && document.fonts.ready.then(() => draw('', false)); draw('', false);
 
 /* magnetic buttons */
