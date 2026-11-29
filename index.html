@@ -351,7 +351,7 @@ p{margin:0;max-width:68ch}
   .mcta{left:0!important;right:0!important;width:76%;margin:0 auto}
   .hdr{display:none}
   .hero{padding:0;background:var(--night)}
-  .panel{border-radius:0;padding:calc(28px + env(safe-area-inset-top)) 20px calc(28px + var(--lvh,100lvh) - var(--svh,100svh) + env(safe-area-inset-bottom));min-height:var(--lvh,100lvh)}
+  .panel{border-radius:0;padding:calc(28px + var(--sat,env(safe-area-inset-top))) 20px calc(28px + var(--lvh,100lvh) - var(--svh,100svh) + var(--sab,env(safe-area-inset-bottom)));min-height:var(--lvh,100lvh)}
   .hero{min-height:var(--lvh,100lvh)}
   .poster{width:min(56vw,300px,calc(var(--svh,100svh)*.3));margin-top:auto!important;margin-bottom:auto!important;padding:16px 0}
   .how{padding-bottom:0}
@@ -382,7 +382,7 @@ p{margin:0;max-width:68ch}
 </svg>
 
 <div class="curtain" id="curtain" aria-hidden="true"></div>
-<script>(()=>{let w=0;const r=document.documentElement,m=u=>{const d=document.createElement('div');d.style.cssText='position:fixed;top:0;left:0;width:0;visibility:hidden;pointer-events:none;height:100'+u;r.appendChild(d);const h=d.getBoundingClientRect().height;d.remove();return h},lock=()=>{if(innerWidth===w)return;w=innerWidth;r.style.setProperty('--lvh',m('lvh')+'px');r.style.setProperty('--svh',m('svh')+'px')};lock();addEventListener('resize',lock);addEventListener('orientationchange',()=>{w=0;setTimeout(lock,300)})})()</script>
+<script>(()=>{let w=0;const r=document.documentElement,m=u=>{const d=document.createElement('div');d.style.cssText='position:fixed;top:0;left:0;width:0;visibility:hidden;pointer-events:none;height:100'+u;r.appendChild(d);const h=d.getBoundingClientRect().height;d.remove();return h},lock=()=>{if(innerWidth===w)return;w=innerWidth;r.style.setProperty('--lvh',m('lvh')+'px');r.style.setProperty('--svh',m('svh')+'px');const e=document.createElement('div');e.style.cssText='position:fixed;top:0;left:0;width:0;height:0;visibility:hidden;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)';r.appendChild(e);const cs=getComputedStyle(e);r.style.setProperty('--sat',cs.paddingTop);r.style.setProperty('--sab',cs.paddingBottom);e.remove()};lock();addEventListener('resize',lock);addEventListener('orientationchange',()=>{w=0;setTimeout(lock,300)})})()</script>
 <script>if('scrollRestoration' in history)history.scrollRestoration='manual';if(!location.hash)scrollTo(0,0);addEventListener('pageshow',e=>{if(!location.hash&&!e.persisted)scrollTo(0,0)})</script>
 <script>if(/CriOS|FxiOS|EdgiOS|OPiOS|YaBrowser|GSA\//.test(navigator.userAgent))document.documentElement.classList.add('nsaf')</script>
 <div class="tbar" id="tbar" aria-hidden="true"></div>
