@@ -44,12 +44,13 @@ p{margin:0;max-width:68ch}
 .panel,.ch,.marquee,.foot{background-image:var(--grain)}
 
 /* buttons: one shape, square corners */
-.btn{display:inline-flex;align-items:center;gap:.6em;min-height:52px;padding:0 26px;border:0;border-radius:0;font:800 16px/1 var(--f-text);text-decoration:none;cursor:pointer;
+.btn{display:inline-flex;align-items:center;gap:.6em;min-height:52px;padding:0 26px;border:0;border-radius:999px;font:800 16px/1 var(--f-text);text-decoration:none;cursor:pointer;
   background:var(--mustard);color:var(--brown);transition:background .25s,color .25s,transform .25s var(--ease)}
 .btn:hover{background:var(--cream)}
 .btn:active{transform:scale(.97)}
 .btn--xl{min-height:84px;padding:0 44px;font-size:clamp(22px,1.8vw,28px);gap:.7em;position:relative;overflow:visible;isolation:isolate}
 .btn--xl svg{width:26px;height:26px;animation:nudge 1.6s var(--ease) infinite}
+.btn--xl::before,.btn--xl::after{border-radius:inherit}
 .btn--xl::before{content:"";position:absolute;inset:0;border:3px solid var(--mustard);z-index:-1;animation:ring 2.2s ease-out infinite}
 .btn--xl::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.55) 50%,transparent 70%) -150% 0/60% 100% no-repeat;animation:shine 3.2s ease-in-out infinite;pointer-events:none}
 @keyframes ring{0%{transform:scale(1);opacity:.9}100%{transform:scale(1.25,1.6);opacity:0}}
@@ -86,7 +87,7 @@ p{margin:0;max-width:68ch}
 
 /* HERO */
 .hero{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:0;height:100svh;min-height:640px;padding:10px;background:var(--cream)}
-.panel{grid-column:1/11;position:relative;overflow:hidden;background-color:var(--night);border-radius:12px;isolation:isolate}
+.panel{grid-column:1/13;position:relative;overflow:hidden;background-color:var(--night);border-radius:12px;isolation:isolate}
 .glow{position:absolute;border-radius:50%;pointer-events:none;z-index:-1;filter:blur(10px)}
 .glow--a{/* taste-skill-ignore: brand glow from the carousel */width:85vmax;height:85vmax;left:42%;top:30%;translate:-50% -50%;background:radial-gradient(closest-side,rgba(232,176,74,.55),rgba(232,176,74,.12) 55%,transparent 72%)}
 .glow--b{/* taste-skill-ignore: brand glow */width:50vmax;height:50vmax;left:88%;top:90%;translate:-50% -50%;background:radial-gradient(closest-side,rgba(217,101,59,.35),transparent 70%)}
@@ -105,14 +106,9 @@ p{margin:0;max-width:68ch}
 .spark svg{width:100%;height:100%;overflow:visible}
 .twinkle{animation:twinkle 3.2s ease-in-out infinite}
 @keyframes twinkle{0%,100%{transform:scale(.85) rotate(0);opacity:.75}50%{transform:scale(1.12) rotate(12deg);opacity:1}}
-.swatches{grid-column:11/13;display:flex;flex-direction:column;margin-left:10px}
-.swatches a{flex:1;display:block;padding:20px;font:600 var(--s-t)/1.2 var(--f-text);text-decoration:none;position:relative;overflow:hidden;transition:flex-grow .5s var(--ease)}
-.swatches a:hover{flex-grow:1.6}
-.swatches a::after{content:"";position:absolute;right:20px;bottom:20px;width:22px;height:22px;background:currentColor;
   -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12h13M12 5l7 7-7 7' fill='none' stroke='black' stroke-width='2.4'/%3E%3C/svg%3E") center/contain no-repeat;
           mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12h13M12 5l7 7-7 7' fill='none' stroke='black' stroke-width='2.4'/%3E%3C/svg%3E") center/contain no-repeat;
   transform:translateX(-8px);opacity:0;transition:.35s var(--ease)}
-.swatches a:hover::after{transform:none;opacity:1}
 
 /* WHY — mustard */
 .why{background-color:var(--mustard);color:var(--brown);overflow:hidden}
@@ -249,10 +245,10 @@ p{margin:0;max-width:68ch}
 .maker{margin-top:28px}
 .q{font:800 var(--s-t)/1.3 var(--f-text);margin:16px 0 8px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{min-height:44px;padding:0 18px;border:2px solid var(--brown);background:transparent;color:var(--brown);font:700 15px/1 var(--f-text);cursor:pointer;transition:background .2s,color .2s,transform .2s var(--ease)}
+.chip{border-radius:999px;min-height:44px;padding:0 18px;border:2px solid var(--brown);background:transparent;color:var(--brown);font:700 15px/1 var(--f-text);cursor:pointer;transition:background .2s,color .2s,transform .2s var(--ease)}
 .chip:hover{transform:translateY(-2px)}
 .chip.on{background:var(--brown);color:var(--cream)}
-.mcta{display:none;position:fixed;left:12px;right:12px;bottom:12px;z-index:55;min-height:58px;align-items:center;justify-content:center;gap:10px;background:var(--mustard);color:var(--brown);font:800 17px/1 var(--f-text);text-decoration:none;transition:transform .35s var(--ease),opacity .35s}
+.mcta{border-radius:999px;display:none;position:fixed;left:12px;right:12px;bottom:12px;z-index:55;min-height:58px;align-items:center;justify-content:center;gap:10px;background:var(--mustard);color:var(--brown);font:800 17px/1 var(--f-text);text-decoration:none;transition:transform .35s var(--ease),opacity .35s}
 .mcta svg{width:18px;height:18px}
 .mcta.hide{transform:translateY(130%);opacity:0}
 .btn--dm{margin-top:24px;min-height:72px;padding:0 36px;font-size:clamp(19px,1.5vw,23px);width:100%;max-width:460px;justify-content:center}
@@ -295,9 +291,6 @@ p{margin:0;max-width:68ch}
   .hero-sub{margin-top:22px;font-size:var(--s-t);max-width:36ch}
   .hero-act{margin-top:20px}
   .panel .spark{top:52%!important;right:auto!important;left:12%}
-  .swatches{margin:8px 0 0;flex-direction:column}
-  .swatches a{flex:none;height:56px;padding:0 18px;display:flex;align-items:center;font-size:16px}
-  .swatches a::after{opacity:1;transform:none;bottom:17px}
   .ch{padding:88px var(--m)}
   .why h2,.why .statement,.why .after{grid-column:1/13}
   .why h2{font-size:clamp(44px,12vw,90px)}
@@ -324,7 +317,7 @@ p{margin:0;max-width:68ch}
   .row{display:flex;flex-direction:column;margin:0}
   .act{grid-template-columns:1fr;order:-1}
   .row .s1,.row .s3{display:none}
-  .mcta{display:none;position:fixed;left:12px;right:12px;bottom:12px;z-index:55;min-height:58px;align-items:center;justify-content:center;gap:10px;background:var(--mustard);color:var(--brown);font:800 17px/1 var(--f-text);text-decoration:none;transition:transform .35s var(--ease),opacity .35s}
+  .mcta{border-radius:999px;display:none;position:fixed;left:12px;right:12px;bottom:12px;z-index:55;min-height:58px;align-items:center;justify-content:center;gap:10px;background:var(--mustard);color:var(--brown);font:800 17px/1 var(--f-text);text-decoration:none;transition:transform .35s var(--ease),opacity .35s}
 .mcta svg{width:18px;height:18px}
 .mcta.hide{transform:translateY(130%);opacity:0}
 .btn--dm{max-width:none}
@@ -334,7 +327,7 @@ p{margin:0;max-width:68ch}
   .word{font-size:clamp(64px,20vw,200px)}
   /* лёгкая мобилка */
   .mb{display:inline}
-  .swatches,.target,.clients ul,.sticker{display:none}
+  .target,.clients ul,.sticker{display:none}
   .hero-act{flex-direction:column;align-items:flex-start;gap:14px}
   .promise{display:none}
   .ch{padding:64px var(--m)}
@@ -398,13 +391,6 @@ p{margin:0;max-width:68ch}
         <div class="hero-act"><a class="btn btn--xl mag" href="#move"><span>Твой ход</span> <svg aria-hidden="true"><use href="#arrow"/></svg></a><strong class="promise">Зарабатываем, когда<br>зарабатываете вы.</strong></div>
       </div>
     </div>
-    <nav class="swatches" aria-label="Главы">
-      <a href="#why" style="background:var(--mustard);color:var(--brown)">Почему</a>
-      <a href="#what" style="background:var(--sand);color:var(--brown)">Что делаем</a>
-      <a href="#model" style="background:var(--brown);color:var(--cream)">Модель</a>
-      <a href="#who" style="background:var(--sage);color:var(--night)">С кем</a>
-      <a href="#how" style="background:var(--terra);color:var(--night)">Как работаем</a>
-    </nav>
   </section>
 
   <section class="ch why" id="why" data-ink="#2B1E16" data-bg="#E8B04A">
@@ -653,7 +639,6 @@ if (window.gsap && window.ScrollTrigger && !reduce) {
     .from('.hero h1 .ln>span', { yPercent: 110, duration: 1.1, stagger: .12 }, .15)
     .from('#poster', { y: -260, rotate: -18, opacity: 0, duration: 1.4, ease: 'elastic.out(1,.6)' }, .35)
     .from('.hero-sub,.hero-act', { y: 24, opacity: 0, duration: .8, stagger: .08 }, .7)
-    .from('.swatches a', { xPercent: 100, duration: .9, stagger: .07 }, .3)
     .from('.panel .beam', { xPercent: -40, opacity: 0, duration: 1.6, stagger: .15, ease: 'power2.out' }, .2);
   gsap.to('.panel .glow--a', { scale: 1.12, opacity: .8, duration: 4, yoyo: true, repeat: -1, ease: 'sine.inOut' });
   gsap.to('.panel .beam', { xPercent: 8, duration: 6, yoyo: true, repeat: -1, ease: 'sine.inOut', stagger: 1.2 });
