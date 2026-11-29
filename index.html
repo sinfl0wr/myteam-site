@@ -33,7 +33,6 @@ html.lenis,html.lenis body{height:auto}
 .lenis.lenis-smooth{scroll-behavior:auto!important}
 html{overflow-x:hidden;overscroll-behavior-x:none;background:var(--grain),linear-gradient(var(--night),var(--night)) #342B24}
 .nsaf .tbar{display:none!important}
-.bgfix{position:fixed;left:0;right:0;top:-60vh;bottom:-60vh;z-index:-1;pointer-events:none;background:var(--grain),linear-gradient(var(--night),var(--night))}
 body{margin:0;background:var(--grain),linear-gradient(var(--night),var(--night)) #342B24;color:var(--cream);font:400 var(--s-b)/1.55 var(--f-text);overflow-x:clip;-webkit-font-smoothing:antialiased}
 img{display:block;max-width:100%;height:auto}
 a{color:inherit}
@@ -99,7 +98,8 @@ p{margin:0;max-width:68ch}
 .beam::after{content:"";position:absolute;inset:-1px 30% -1px 0;background:var(--cream);opacity:.5;filter:blur(2px)}
 .hero-col{position:absolute;left:clamp(20px,3.4vw,56px);top:11%;bottom:clamp(64px,11vh,120px);display:flex;flex-direction:column;align-items:flex-start;z-index:2}
 .hero h1{position:relative;font-size:var(--s-xl);color:var(--cream)}
-.hero h1 .ln{display:block;overflow:hidden;padding-bottom:.04em}
+.hero h1 .ln{display:block;padding-bottom:.04em}
+.hero h1 .wd{display:inline-block;white-space:nowrap}.hero h1 .c{display:inline-block;transform-origin:50% 60%}
 .hero h1 .ln>span{display:inline-block}
 .hero-sub{margin:auto 0;max-width:44ch;font-size:var(--s-b);color:var(--cream);z-index:2}
 .hero-act{position:relative;display:flex;align-items:center;gap:clamp(24px,2.6vw,44px)}
@@ -384,7 +384,6 @@ p{margin:0;max-width:68ch}
 
 <div class="curtain" id="curtain" aria-hidden="true"></div>
 <script>if(/CriOS|FxiOS|EdgiOS|OPiOS|YaBrowser|GSA\//.test(navigator.userAgent))document.documentElement.classList.add('nsaf')</script>
-<div class="bgfix" aria-hidden="true"></div>
 <div class="tbar" id="tbar" aria-hidden="true"></div>
 <header class="hdr" id="hdr">
   <a class="brand" href="#top" aria-label="MyTeam — наверх"><svg aria-hidden="true"><use href="#mark"/></svg>MyTeam</a>
@@ -656,9 +655,11 @@ if (window.gsap && window.ScrollTrigger && !reduce) {
   }
 
   /* hero intro */
+  const h1 = $('.hero h1'); h1.setAttribute('aria-label', h1.textContent.trim());
+  $$('.hero h1 .ln>span').forEach(sp => { sp.setAttribute('aria-hidden', 'true'); sp.innerHTML = sp.textContent.split(' ').map(w => `<span class="wd">${[...w].map(ch => `<span class="c">${ch}</span>`).join('')}</span>`).join(' '); });
   const tl = gsap.timeline({ defaults: { ease: 'power4.out' } });
   tl.from('.panel', { scale: .96, borderRadius: 40, duration: 1.2 })
-    .from('.hero h1 .ln>span', { yPercent: 110, duration: 1.1, stagger: .12 }, .15)
+    .from('.hero h1 .c', { opacity: 0, scale: 1.9, yPercent: -25, filter: 'blur(14px)', duration: .9, ease: 'power3.out', stagger: .045, clearProps: 'filter' }, .15)
     .from('#poster', { y: -260, rotate: -18, opacity: 0, duration: 1.4, ease: 'elastic.out(1,.6)' }, .35)
     .from('.hero-sub,.hero-act', { y: 24, opacity: 0, duration: .8, stagger: .08 }, .7)
     .from('.panel .beam', { xPercent: -40, opacity: 0, duration: 1.6, stagger: .15, ease: 'power2.out' }, .2);
