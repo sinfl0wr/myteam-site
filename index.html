@@ -33,6 +33,11 @@ html.lenis,html.lenis body{height:auto}
 .lenis.lenis-smooth{scroll-behavior:auto!important}
 html{overflow-x:hidden;overscroll-behavior:none;background:var(--grain),linear-gradient(var(--night),var(--night)) #342B24}
 .nsaf .tbar{display:none!important}
+/* акценты: основной текст спокойный, жирным только смысл */
+.why .statement{font-weight:500!important}.why .statement .a{font-weight:800}
+.pillar .small strong:has(b){font-weight:400}.pillar .small b{font-weight:800}
+.who .say{font-weight:400!important}.who .say strong,.who .say em{font-weight:800}
+.hero-sub strong{font-weight:800}.hero-sub em,.what .lead em{font-style:italic}.what .lead strong{font-weight:800}
 .off,.off *,.off *::before,.off *::after{animation-play-state:paused!important}
 body{margin:0;overscroll-behavior:none;background:var(--grain),linear-gradient(var(--night),var(--night)) #342B24;color:var(--cream);font:400 var(--s-b)/1.55 var(--f-text);overflow-x:clip;-webkit-font-smoothing:antialiased}
 img{display:block;max-width:100%;height:auto}
@@ -349,7 +354,7 @@ p{margin:0;max-width:68ch}
   .hero-act{flex-direction:column;align-items:flex-start;gap:14px}
   .promise{display:none}
   .ch{padding:64px var(--m)}
-  .who .say{font-size:21px;line-height:1.35;font-weight:400}.who .say strong,.who .say em{font-weight:800}
+  .who .say{font-size:21px;line-height:1.35}
   .tiles{grid-template-columns:1fr;row-gap:22px}
   .tile{display:grid;grid-template-columns:76px 1fr;column-gap:16px;align-items:start}
   .tile--wide{grid-column:auto;order:0}
@@ -366,7 +371,6 @@ p{margin:0;max-width:68ch}
   .hero{padding:0;background:var(--night)}
   .panel{border-radius:0;padding:calc(28px + var(--sat,env(safe-area-inset-top))) 20px calc(28px + var(--lvh,100lvh) - var(--svh,100svh) + var(--sab,env(safe-area-inset-bottom)));min-height:var(--lvh,100lvh)}
   .hero{min-height:var(--lvh,100lvh)}
-  .pillar .small strong:has(b){font-weight:400}.pillar .small b{font-weight:800}
   .poster{width:min(56vw,300px,calc(var(--svh,100svh)*.3));margin-top:auto!important;margin-bottom:auto!important;padding:16px 0}
   .how{padding-bottom:0}
   .acc{margin-left:calc(var(--m)*-1);margin-right:calc(var(--m)*-1)}
@@ -381,7 +385,6 @@ p{margin:0;max-width:68ch}
   .foot .cols{margin-top:36px}
   .foot .links{margin-top:28px}
   .why .statement .w{display:inline-block}
-  .why .statement{font-weight:500}.why .statement .a{font-weight:800}
 }
 @media (prefers-reduced-motion:reduce){
   .btn--xl::before,.btn--xl::after,.btn--xl svg,.twinkle,.target .dot,.stories i::after,.funnel em,.stories i,.face .mark,.face .ring,.face .stk,.poster img{animation:none!important}
@@ -421,7 +424,7 @@ p{margin:0;max-width:68ch}
       <span class="spark twinkle" style="right:4%;top:40%;--sz:clamp(48px,5vw,84px);color:var(--cream)" aria-hidden="true"><svg><use href="#star"/></svg></span>
       <div class="hero-col">
         <h1><span class="ln"><span>Делаем сильных</span></span><span class="ln"><span>заметными</span></span></h1>
-        <p class="hero-sub">MyTeam — продюсерский центр для медиаличностей.<br>Берём в команду личный бренд и строим всё, что нужно для продаж.</p>
+        <p class="hero-sub">MyTeam — продюсерский центр для <em>медиаличностей</em>.<br>Берём в команду личный бренд и строим <strong>всё, что нужно для продаж</strong>.</p>
         <div class="hero-act"><a class="btn btn--xl mag" href="#move"><span>Ваш ход</span> <svg aria-hidden="true"><use href="#arrow"/></svg></a><strong class="promise">Зарабатываем, когда<br>зарабатываете вы.</strong></div>
       </div>
     </div>
@@ -443,20 +446,20 @@ p{margin:0;max-width:68ch}
     <div class="grid">
       <div class="lead" data-rise>
         <h2>Что мы делаем</h2>
-        <p>Не просто запускаем рекламу. Встраиваемся в процессы и усиливаем каждый этап,<br>пока он не начнёт приносить деньги.</p>
+        <p>Не просто запускаем рекламу. Встраиваемся в процессы и усиливаем каждый этап,<br>пока он <strong>не начнёт приносить деньги</strong>.</p>
       </div>
       <div class="tiles" data-stagger>
         <article class="tile">
           <div class="face f-mustard"><svg class="mark" style="--star:var(--cream)" aria-hidden="true"><use href="#mark"/></svg></div>
-          <h3>Упаковка</h3><p class="d"><strong>Позиционирование, образ, оффер, визуал.</strong><br>Кто вы, для кого и <em>почему именно вы</em>.</p><p class="m">Позиционирование, образ, <strong>оффер</strong>.</p>
+          <h3>Упаковка</h3><p class="d">Позиционирование, образ, <strong>оффер</strong>, визуал.<br>Кто вы, для кого и <em>почему именно вы</em>.</p><p class="m">Позиционирование, образ, <strong>оффер</strong>.</p>
         </article>
         <article class="tile tile--wide">
           <div class="face f-brown"><div class="stories" aria-hidden="true"><i></i><i></i><i></i></div></div>
-          <h3>Контент</h3><p class="d"><strong>Reels, сторис, подкасты, YouTube:</strong><br>идеи, сценарии, съёмка и монтаж <em>силами команды</em>.</p><p class="m">Reels, сторис, подкасты, YouTube <strong>силами команды</strong>.</p>
+          <h3>Контент</h3><p class="d">Reels, сторис, подкасты, YouTube:<br>идеи, сценарии, съёмка и монтаж <strong>силами команды</strong>.</p><p class="m">Reels, сторис, подкасты, YouTube <strong>силами команды</strong>.</p>
         </article>
         <article class="tile">
           <div class="face f-sage"><div class="funnel" aria-hidden="true"><em></em><em style="--dx:20px"></em><em style="--dx:-14px"></em><b></b><b></b><b></b><b></b></div></div>
-          <h3>Воронка</h3><p class="d"><strong>Путь от первого касания до заявки:</strong><br>прогревы, лендинги, чат-боты, <em>автоворонки</em>.</p><p class="m">Прогревы, лендинги, <strong>чат-боты</strong>.</p>
+          <h3>Воронка</h3><p class="d">Путь от первого касания <strong>до заявки</strong>:<br>прогревы, лендинги, чат-боты, <em>автоворонки</em>.</p><p class="m">Прогревы, лендинги, <strong>чат-боты</strong>.</p>
         </article>
         <article class="tile">
           <div class="face f-terra"><svg class="ring" viewBox="0 0 600 600" role="img" aria-label="Мишень: таргет и трафик"><use href="#target"/></svg></div>
@@ -464,7 +467,7 @@ p{margin:0;max-width:68ch}
         </article>
         <article class="tile">
           <div class="face f-mustard"><img class="stk" src="assets/sticker-brand.webp" width="540" height="659" alt="Стикер со штрихкодом: BRAND + TEAM = $$$" loading="lazy"></div>
-          <h3>Продажи</h3><p class="d"><strong>Ваш продукт</strong>, скрипты, отдел продаж,<br>CRM и цифры по каждому этапу:<br><em>где теряем людей и что усиливать.</em></p><p class="m">Скрипты, <strong>отдел продаж</strong>, CRM.</p>
+          <h3>Продажи</h3><p class="d">Ваш продукт, скрипты, <strong>отдел продаж</strong>,<br>CRM и цифры по каждому этапу:<br><em>где теряем людей и что усиливать.</em></p><p class="m">Скрипты, <strong>отдел продаж</strong>, CRM.</p>
         </article>
       </div>
     </div>
