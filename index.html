@@ -267,7 +267,8 @@ p{margin:0;max-width:68ch}
 .sticker text{font-family:var(--f-display)}
 
 /* FOOTER */
-.foot{background-color:var(--night);color:var(--cream);padding:clamp(56px,6vw,96px) var(--m) 32px;min-height:80svh;display:flex;flex-direction:column}
+.foot::after{content:"";position:absolute;left:0;right:0;bottom:0;height:140px;z-index:-1;pointer-events:none;background:linear-gradient(rgba(52,43,36,0),#342B24 85%)}
+.foot{position:relative;isolation:isolate;background-color:var(--night);color:var(--cream);padding:clamp(56px,6vw,96px) var(--m) 32px;min-height:80svh;display:flex;flex-direction:column}
 .word{font:700 clamp(80px,21.5vw,420px)/.78 var(--f-display);text-transform:uppercase;letter-spacing:-.02em;white-space:nowrap;display:flex;align-items:flex-end;gap:.04em}
 .word svg{width:.78em;height:.75em;flex:none;color:var(--mustard)}
 .foot .cols{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap);margin-top:72px}
