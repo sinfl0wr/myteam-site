@@ -106,7 +106,7 @@ p{margin:0;max-width:68ch}
 .hero-act{position:relative;display:flex;align-items:center;gap:clamp(24px,2.6vw,44px)}
 .promise{display:block;font:700 clamp(24px,2.2vw,34px)/1.1 var(--f-display);text-transform:uppercase;color:var(--cream)}
 .poster{--pw:min(20vw,330px,34svh);position:absolute;right:6%;top:calc(56% - var(--pw)*.715);width:var(--pw);rotate:5deg;z-index:1;will-change:transform}
-.poster img{width:100%;/* taste-skill-ignore: paper poster casts a shadow like on the slides */filter:drop-shadow(0 30px 40px rgba(0,0,0,.45))}
+.poster img{animation:sway 5s ease-in-out infinite;transform-origin:50% 0;width:100%;/* taste-skill-ignore: paper poster casts a shadow like on the slides */filter:drop-shadow(0 30px 40px rgba(0,0,0,.45))}
 .spark{position:absolute;width:var(--sz,64px);height:var(--sz,64px);pointer-events:none}
 .spark svg{width:100%;height:100%;overflow:visible}
 .twinkle{animation:twinkle 3.2s ease-in-out infinite}
@@ -235,7 +235,7 @@ p{margin:0;max-width:68ch}
 .stage .in{position:absolute;inset:0;padding:30px 34px;display:flex;flex-direction:column;justify-content:space-between;opacity:0;visibility:hidden;transition:opacity .35s .1s,visibility .35s;min-width:420px}
 .stage.open .in{opacity:1;visibility:visible}.stage.open .nm{opacity:0}
 .stage .in h3{font-size:var(--s-st)}
-.stage .in p{max-width:38ch;font-size:var(--s-b)}
+.stage .in p{max-width:76ch;font-size:var(--s-b)}
 .stage .num{font:700 clamp(80px,9vw,140px)/.8 var(--f-display);opacity:.18;position:absolute;right:28px;top:26px}
 @media (hover:hover){.stage:hover:not(.open){filter:brightness(1.12)}
 .stage:hover:not(.open) .nm{transform:translateY(-6px)}}
@@ -367,7 +367,6 @@ p{margin:0;max-width:68ch}
   .panel{border-radius:0;padding:calc(28px + var(--sat,env(safe-area-inset-top))) 20px calc(28px + var(--lvh,100lvh) - var(--svh,100svh) + var(--sab,env(safe-area-inset-bottom)));min-height:var(--lvh,100lvh)}
   .hero{min-height:var(--lvh,100lvh)}
   .pillar .small strong:has(b){font-weight:400}.pillar .small b{font-weight:800}
-  .poster img{animation:sway 5s ease-in-out infinite;transform-origin:50% 0}
   .poster{width:min(56vw,300px,calc(var(--svh,100svh)*.3));margin-top:auto!important;margin-bottom:auto!important;padding:16px 0}
   .how{padding-bottom:0}
   .acc{margin-left:calc(var(--m)*-1);margin-right:calc(var(--m)*-1)}
@@ -515,7 +514,7 @@ p{margin:0;max-width:68ch}
       <div class="acc" id="acc" role="list">
         <button class="stage st1 open" role="listitem" aria-expanded="true"><span class="nm">Знакомство</span><span class="bar" aria-hidden="true"></span><span class="in"><span class="num" aria-hidden="true">1</span><h3>Знакомство</h3><p><strong>Созваниваемся и разбираемся:</strong><br>что вы продаёте, кому, сколько это приносит сейчас и куда хотите прийти.</p></span></button>
         <button class="stage st2" role="listitem" aria-expanded="false"><span class="nm">Разбор</span><span class="bar" aria-hidden="true"></span><span class="in"><span class="num" aria-hidden="true">2</span><h3>Разбор</h3><p>Смотрим соцсети, продукт, <br class="mb">воронку и цифры.<br>Находим места, где <strong>теряются <br class="mb">люди и деньги</strong>.</p></span></button>
-        <button class="stage st3" role="listitem" aria-expanded="false"><span class="nm">Стратегия</span><span class="bar" aria-hidden="true"></span><span class="in"><span class="num" aria-hidden="true">3</span><h3>Стратегия</h3><p><strong>Вместе решаем</strong>, что упаковываем,<br>какой контент снимаем,<br>какую воронку строим<br>и как считаем результат.</p></span></button>
+        <button class="stage st3" role="listitem" aria-expanded="false"><span class="nm">Стратегия</span><span class="bar" aria-hidden="true"></span><span class="in"><span class="num" aria-hidden="true">3</span><h3>Стратегия</h3><p><strong>Вместе решаем</strong>, что упаковываем, <br class="mb">какой контент снимаем,<br>какую воронку строим <br class="mb">и как считаем результат.</p></span></button>
         <button class="stage st4" role="listitem" aria-expanded="false"><span class="nm">Запуск</span><span class="bar" aria-hidden="true"></span><span class="in"><span class="num" aria-hidden="true">4</span><h3>Запуск</h3><p>Команда берёт свою часть: <br class="mb">контент, трафик, воронку, продажи.<br>Вы — свою: <strong>экспертизу и продукт</strong>.</p></span></button>
         <button class="stage st5" role="listitem" aria-expanded="false"><span class="nm">Масштаб</span><span class="bar" aria-hidden="true"></span><span class="in"><span class="num" aria-hidden="true">5</span><h3>Масштаб</h3><p>Усиливаем то, что приносит деньги,<br>отключаем то, что нет, и <strong>растём вместе</strong>.</p></span></button>
       </div>
@@ -652,8 +651,10 @@ if (!reduce && matchMedia('(pointer:fine)').matches) $$('.mag').forEach(b => {
 const hdr = $('#hdr'), chapters = $$('[data-ink]');
 const tbar = document.getElementById('tbar');
 function ink() {
-  const y = 34; let cur = chapters[0];
+  const y = 34; let cur = null;
   for (const c of chapters) { const r = c.getBoundingClientRect(); if (r.top <= y && r.bottom > y) cur = c; }
+  /* в щелях между главами (бегущая строка, pin-spacer) держим прошлую главу — шапка не мигает */
+  cur = cur || ink.last || chapters[0]; ink.last = cur;
   let inkC = cur.dataset.ink, bgC = cur.dataset.bg;
   if (cur.id === 'hands' && window.__burstOn) { inkC = '#1F1610'; bgC = '#E8B04A'; }
   hdr.style.setProperty('--hdr-ink', inkC); hdr.style.setProperty('--hdr-bg', bgC);
