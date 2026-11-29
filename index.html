@@ -664,8 +664,8 @@ if (window.gsap && window.ScrollTrigger && !reduce) {
     .from('.panel .beam', { xPercent: -40, opacity: 0, duration: 1.6, stagger: .15, ease: 'power2.out' }, .2);
   gsap.to('.panel .glow--a', { scale: 1.12, opacity: .8, duration: 4, yoyo: true, repeat: -1, ease: 'sine.inOut' });
   gsap.to('.panel .beam', { xPercent: 8, duration: 6, yoyo: true, repeat: -1, ease: 'sine.inOut', stagger: 1.2 });
-  gsap.to('#poster', { yPercent: -18, rotate: 9, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
-  gsap.to('.hero h1', { yPercent: -30, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+  if (!matchMedia('(max-width:900px)').matches) gsap.to('#poster', { yPercent: -18, rotate: 9, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+  if (!matchMedia('(max-width:900px)').matches) gsap.to('.hero h1', { yPercent: -30, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
   const panel = $('#panel'), poster = $('#poster');
   if (matchMedia('(pointer:fine)').matches) panel.addEventListener('pointermove', e => {
     const r = panel.getBoundingClientRect(), dx = (e.clientX - r.left) / r.width - .5, dy = (e.clientY - r.top) / r.height - .5;
