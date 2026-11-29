@@ -33,6 +33,7 @@ html.lenis,html.lenis body{height:auto}
 .lenis.lenis-smooth{scroll-behavior:auto!important}
 html{overflow-x:hidden;overscroll-behavior:none;background:var(--grain),linear-gradient(var(--night),var(--night)) #342B24}
 .nsaf .tbar{display:none!important}
+.off,.off *,.off *::before,.off *::after{animation-play-state:paused!important}
 body{margin:0;overscroll-behavior:none;background:var(--grain),linear-gradient(var(--night),var(--night)) #342B24;color:var(--cream);font:400 var(--s-b)/1.55 var(--f-text);overflow-x:clip;-webkit-font-smoothing:antialiased}
 img{display:block;max-width:100%;height:auto}
 a{color:inherit}
@@ -91,7 +92,7 @@ p{margin:0;max-width:68ch}
 /* HERO */
 .hero{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:0;height:100svh;min-height:640px;padding:0;background:var(--night)}
 .panel{grid-column:1/13;position:relative;overflow:hidden;background-color:var(--night);border-radius:0;isolation:isolate}
-.glow{position:absolute;border-radius:50%;pointer-events:none;z-index:-1;filter:blur(10px)}
+.glow{position:absolute;border-radius:50%;pointer-events:none;z-index:-1}
 .glow--a{/* taste-skill-ignore: brand glow from the carousel */width:85vmax;height:85vmax;left:42%;top:30%;translate:-50% -50%;background:radial-gradient(closest-side,rgba(232,176,74,.55),rgba(232,176,74,.12) 55%,transparent 72%)}
 .glow--b{/* taste-skill-ignore: brand glow */width:50vmax;height:50vmax;left:88%;top:90%;translate:-50% -50%;background:radial-gradient(closest-side,rgba(217,101,59,.35),transparent 70%)}
 .beam{position:absolute;left:-20%;width:140%;height:3px;background:var(--mustard);opacity:.55;filter:blur(6px);transform:rotate(-24deg);z-index:-1}
@@ -534,7 +535,7 @@ p{margin:0;max-width:68ch}
             <p class="q">Что нужно?</p>
             <div class="chips" data-k="goal"><button type="button" class="chip on" data-v="монетизировать аудиторию">Монетизировать аудиторию</button><button type="button" class="chip" data-v="запустить свой продукт">Запустить продукт</button><button type="button" class="chip" data-v="получать больше заявок">Больше заявок</button></div>
             <a class="btn btn--dark btn--dm mag" id="dm" href="https://ig.me/m/myteam.company" target="_blank" rel="noopener">Написать в директ <svg aria-hidden="true"><use href="#arrow"/></svg></a>
-            <p class="note" id="note" aria-live="polite">Сообщение скопируется само, в директе просто вставьте его.</p>
+            <p class="note" id="note" aria-live="polite">Сообщение скопируется само, <br class="mb">в директе просто вставьте его.</p>
           </div>
         </div>
         <svg class="sticker" id="sticker" viewBox="0 0 520 400" role="img" aria-label="Стикер со штрихкодом">
@@ -583,6 +584,7 @@ const st = $('#statement');
 st.innerHTML = st.dataset.lines.split('|').map(l => l.split(' ').map(w => `<span class="w">${w}</span>`).join(' ')).join('<br>');
 
 /* accordion with motion */
+if ('IntersectionObserver' in window) { const vo = new IntersectionObserver(es => es.forEach(en => en.target.classList.toggle('off', !en.isIntersecting)), { rootMargin: '100px 0px' }); $$('main>section, body>section, .foot, .marquee').forEach(el => vo.observe(el)); }
 const stages = $$('.stage');
 const animStage = (b) => {
   if (!window.gsap || reduce) return;
@@ -632,7 +634,7 @@ function draw(name, animate) {
 const pick = { who: 'блогер', goal: 'монетизировать аудиторию' };
 $$('.chips').forEach(g => g.addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b) return; $$('.chip', g).forEach(x => x.classList.toggle('on', x === b)); pick[g.dataset.k] = b.dataset.v; }));
 const msg = () => `Привет! Я ${pick.who}, хочу ${pick.goal}. Пишу с сайта MyTeam.`;
-const toDM = async () => { try { await navigator.clipboard.writeText(msg()); note.innerHTML = 'Сообщение скопировано. Вставьте его в директ и отправьте.'; } catch { note.textContent = 'Напишите в директ: ' + msg(); } };
+const toDM = async () => { try { await navigator.clipboard.writeText(msg()); note.innerHTML = 'Сообщение скопировано. <br class="mb">Вставьте его в директ и отправьте.'; } catch { note.textContent = 'Напишите в директ: ' + msg(); } };
 $('#dm').addEventListener('click', toDM);
 $('#mcta').addEventListener('click', toDM);
 const mcta = $('#mcta'), seen = new Set(); const mio = new IntersectionObserver(es => { es.forEach(en => en.isIntersecting ? seen.add(en.target) : seen.delete(en.target)); mcta.classList.toggle('hide', seen.size > 0); }, { rootMargin: '0px 0px -35% 0px' }); [$('.hero'), $('#move'), $('.foot')].forEach(el => el && mio.observe(el));
@@ -689,8 +691,9 @@ if (window.gsap && window.ScrollTrigger && !reduce) {
     .from('#poster', { y: -120, opacity: 0, duration: 1.1, ease: 'power3.out' }, .35)
     .from('.hero-sub,.hero-act', { y: 24, opacity: 0, duration: .8, stagger: .08 }, .7)
     .from('.panel .beam', { xPercent: -40, opacity: 0, duration: 1.6, stagger: .15, ease: 'power2.out' }, .2);
-  gsap.to('.panel .glow--a', { scale: 1.12, opacity: .8, duration: 4, yoyo: true, repeat: -1, ease: 'sine.inOut' });
-  gsap.to('.panel .beam', { xPercent: 8, duration: 6, yoyo: true, repeat: -1, ease: 'sine.inOut', stagger: 1.2 });
+  const heroLoops = [gsap.to('.panel .glow--a', { scale: 1.12, opacity: .8, duration: 4, yoyo: true, repeat: -1, ease: 'sine.inOut' }),
+    ...gsap.utils.toArray('.panel .beam').map((el, i) => gsap.to(el, { xPercent: 8, duration: 6, yoyo: true, repeat: -1, ease: 'sine.inOut', delay: i * 1.2 }))];
+  ScrollTrigger.create({ trigger: '.hero', start: 'top bottom', end: 'bottom top', onToggle: self => heroLoops.forEach(t => self.isActive ? t.resume() : t.pause()) });
   if (!matchMedia('(max-width:900px)').matches) gsap.to('#poster', { yPercent: -18, rotate: 9, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
   if (!matchMedia('(max-width:900px)').matches) gsap.to('.hero h1', { yPercent: -30, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
   const panel = $('#panel'), poster = $('#poster');
@@ -714,6 +717,7 @@ if (window.gsap && window.ScrollTrigger && !reduce) {
 
   /* marquee reacts to scroll speed */
   const mq = gsap.to('#track', { xPercent: -50, duration: 28, ease: 'none', repeat: -1 });
+  ScrollTrigger.create({ trigger: '#track', start: 'top bottom', end: 'bottom top', onToggle: self => self.isActive ? mq.resume() : mq.pause() });
   if (lenis) lenis.on('scroll', ({ velocity }) => gsap.to(mq, { timeScale: 1 + Math.min(Math.abs(velocity) * .25, 5), duration: .3, overwrite: true }));
 
   /* model: highlights, hands meet, spark */
@@ -740,7 +744,8 @@ if (window.gsap && window.ScrollTrigger && !reduce) {
     gsap.fromTo('.half.r', { xPercent: 20 }, { xPercent: 0, ease: 'none', scrollTrigger: { trigger: '#hands', start: 'top bottom', end: 'center center', scrub: true } });
     gsap.fromTo('#handSpark', { scale: 0 }, { scale: 1, scrollTrigger: { trigger: '#hands', start: 'top 60%', end: 'center center', scrub: true } });
   });
-  gsap.to('#handSpark svg', { scale: 1.2, opacity: .7, duration: 1.4, yoyo: true, repeat: -1, ease: 'sine.inOut' });
+  const hs = gsap.to('#handSpark svg', { scale: 1.2, opacity: .7, duration: 1.4, yoyo: true, repeat: -1, ease: 'sine.inOut' });
+  ScrollTrigger.create({ trigger: '#hands', start: 'top bottom', end: 'bottom top', onToggle: self => self.isActive ? hs.resume() : hs.pause() });
 
   /* who: the circle dances with the scroll */
   gsap.fromTo('#danceArt', { rotate: -30 }, { rotate: 30, ease: 'none', scrollTrigger: { trigger: '.who', start: 'top bottom', end: 'bottom top', scrub: true } });
