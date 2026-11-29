@@ -65,6 +65,7 @@ p{margin:0;max-width:68ch}
 .btn:hover svg{transform:translateX(4px)}
 
 /* header: takes the ink of the chapter beneath it */
+.tbar{display:none;position:fixed;top:0;left:0;right:0;height:6px;z-index:60;pointer-events:none;background-color:#1F1610}
 .curtain{position:fixed;inset:0;z-index:70;display:none;background-color:var(--night);background-image:var(--grain);opacity:0;pointer-events:none}
 .hdr{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;gap:24px;height:68px;padding:0 var(--m);color:var(--hdr-ink,var(--cream));transition:color .3s,background .3s;pointer-events:none}
 .hdr>*{pointer-events:auto}
@@ -343,6 +344,8 @@ p{margin:0;max-width:68ch}
   .dance{width:62vw;margin:28px auto 0}
   .clients{row-gap:14px}
   /* мобилка 3: без шапки, без белых рамок */
+  .tbar{display:block}
+  .mcta{left:0!important;right:0!important;width:76%;margin:0 auto}
   .hdr{display:none}
   .hero{padding:0;background:var(--night)}
   .panel{border-radius:0;padding:calc(28px + env(safe-area-inset-top)) 20px calc(28px + 100lvh - 100svh + env(safe-area-inset-bottom));min-height:100lvh}
@@ -376,6 +379,7 @@ p{margin:0;max-width:68ch}
 </svg>
 
 <div class="curtain" id="curtain" aria-hidden="true"></div>
+<div class="tbar" id="tbar" aria-hidden="true"></div>
 <header class="hdr" id="hdr">
   <a class="brand" href="#top" aria-label="MyTeam — наверх"><svg aria-hidden="true"><use href="#mark"/></svg>MyTeam</a>
   <nav aria-label="Разделы">
@@ -611,6 +615,7 @@ if (!reduce && matchMedia('(pointer:fine)').matches) $$('.mag').forEach(b => {
 
 /* header ink by chapter */
 const hdr = $('#hdr'), chapters = $$('[data-ink]');
+const tbar = document.getElementById('tbar');
 function ink() {
   const y = 34; let cur = chapters[0];
   for (const c of chapters) { const r = c.getBoundingClientRect(); if (r.top <= y && r.bottom > y) cur = c; }
@@ -618,6 +623,8 @@ function ink() {
   if (cur.id === 'hands' && window.__burstOn) { inkC = '#1F1610'; bgC = '#E8B04A'; }
   hdr.style.setProperty('--hdr-ink', inkC); hdr.style.setProperty('--hdr-bg', bgC);
   hdr.classList.toggle('is-solid', !cur.classList.contains('hero') || scrollY > 40);
+  let topC = '#1F1610'; for (const c of chapters) { const r = c.getBoundingClientRect(); if (r.top <= 1 && r.bottom > 1) topC = (c.id === 'hands' && window.__burstOn) ? '#E8B04A' : (c.dataset.bg || topC); }
+  tbar.style.backgroundColor = topC;
   hdr.classList.toggle('on-mustard', String(bgC).toUpperCase() === '#E8B04A');
 }
 addEventListener('scroll', () => { if (scrollX) scrollTo(0, scrollY); ink(); }, { passive: true }); ink(); if (scrollX) scrollTo(0, scrollY);
