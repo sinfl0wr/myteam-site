@@ -152,7 +152,7 @@ p{margin:0;max-width:68ch}
 .face .stk{width:84%;rotate:-6deg;/* taste-skill-ignore: paper sticker */filter:drop-shadow(0 14px 18px rgba(0,0,0,.25))}
 
 /* MODEL — brown with glow */
-.model{background-color:var(--brown);color:var(--cream);overflow:hidden;isolation:isolate;padding-bottom:0}
+.model{background-color:var(--brown);color:var(--cream);overflow:hidden;isolation:isolate;padding-bottom:clamp(40px,5vw,80px)}
 .model .glow--a{left:50%;top:78%;width:110vmax;height:110vmax}
 .model h2{grid-column:1/13;font-size:min(var(--s-l),8.4vw)}
 .model .story{grid-column:1/10;max-width:64ch;margin-top:clamp(40px,5vw,72px);font:600 var(--s-h)/1.4 var(--f-text);color:var(--cream)}
@@ -160,12 +160,12 @@ p{margin:0;max-width:68ch}
 .hl{background-color:transparent;color:inherit;padding:0 .12em;-webkit-box-decoration-break:clone;box-decoration-break:clone;transition:background-color .6s var(--ease),color .6s}
 .is-lit .hl{background-color:var(--mustard);color:var(--brown)}
 .is-lit .hl:nth-of-type(2){transition-delay:.25s}.is-lit .hl:nth-of-type(3){transition-delay:.5s}
-.hands{position:relative;margin:clamp(48px,6vw,96px) calc(var(--m)*-1) 0;height:100svh;overflow:hidden;display:grid;place-items:center}
+.hands{position:relative;height:100svh;overflow:hidden;display:grid;place-items:center;background-color:var(--brown);background-image:var(--grain)}
 .hbox{position:relative;width:min(100%,calc(100svh*1740/1020));aspect-ratio:1740/1020}
 .hands .art{position:absolute;inset:0;width:100%;height:100%}
 .half.l{clip-path:inset(0 52.6% 0 0)}.half.r{clip-path:inset(0 0 0 47.4%)}
 .burst{position:absolute;left:47.4%;top:46.8%;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;background:var(--sage);transform:scale(0);pointer-events:none;z-index:3}
-.hline{position:absolute;left:0;right:0;bottom:8%;text-align:center;font:700 var(--s-l)/.95 var(--f-display);text-transform:uppercase;color:var(--cream);max-width:none;opacity:0;z-index:2}
+.hline{position:absolute;left:0;right:0;top:50%;translate:0 -50%;text-align:center;font:700 var(--s-l)/.95 var(--f-display);text-transform:uppercase;color:var(--night);max-width:none;opacity:0;z-index:4}
 .hands .spark{left:47.4%;top:46.8%;--sz:clamp(70px,9vw,140px);translate:-50% -50%;z-index:2}
 
 /* WHO — sage */
@@ -273,7 +273,7 @@ p{margin:0;max-width:68ch}
   .tile h3{font-size:18px}
   .who h2,.how h2{font-size:clamp(40px,11vw,88px)}
   .model .story{columns:1;font-size:var(--s-b)}
-  .hands{height:auto;padding:24px 0 48px}.hands .hbox{width:100%}.hline{position:relative;bottom:auto;margin-top:20px;opacity:1;font-size:clamp(34px,9vw,56px)}
+  .hands{height:auto;padding:24px 0 48px;display:block}.hands .hbox{width:100%}.hline{position:relative;top:auto;translate:none;margin:20px var(--m) 0;opacity:1;color:var(--cream);font-size:clamp(34px,9vw,56px)}
   .who .head{flex-direction:column;gap:10px}
   .who .say,.clients{grid-column:1/13}
   .clients{grid-template-columns:1fr;row-gap:28px}
@@ -390,7 +390,9 @@ p{margin:0;max-width:68ch}
         <p>Мы верим в <span class="hl">совместный рост</span> и крепкое партнёрство. Поэтому строим не просто рекламу, а процессы, которые конвертируются в деньги. Каждый кейс для нас — <span class="hl">личный успех или провал</span>.</p>
       </div>
     </div>
-    <div class="hands" id="hands">
+  </section>
+
+  <section class="hands" id="hands" data-ink="#FBF6EC" data-bg="#2B1E16">
       <div class="hbox" id="hbox">
         <img class="art half l" src="assets/hands-cream.webp" width="1740" height="1020" alt="Две руки тянутся друг к другу, между ними вспыхивает звезда" loading="lazy">
         <img class="art half r" src="assets/hands-cream.webp" width="1740" height="1020" alt="" aria-hidden="true" loading="lazy">
@@ -398,7 +400,6 @@ p{margin:0;max-width:68ch}
         <span class="burst" id="burst" aria-hidden="true"></span>
       </div>
       <p class="hline" id="hline">Вы приносите себя.<br>Мы — команду.</p>
-    </div>
   </section>
 
   <section class="ch who" id="who" data-ink="#1F1610" data-bg="#7E9C82">
@@ -604,10 +605,10 @@ if (window.gsap && window.ScrollTrigger && !reduce) {
       .fromTo('.half.r', { xPercent: 30 }, { xPercent: 0, ease: 'power2.inOut', duration: 1 }, 0)
       .fromTo('#hbox', { scale: 1.15 }, { scale: .92, ease: 'none', duration: 1.6 }, 0)
       .fromTo('#handSpark', { scale: 0, rotate: -120 }, { scale: 1.4, rotate: 0, ease: 'back.out(2)', duration: .5 }, .8)
-      .fromTo('#hline', { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: .4 }, 1)
-      .to('#handSpark', { scale: 3, rotate: 90, duration: .4, ease: 'power2.in' }, 1.6)
-      .to('#burst', { scale: () => Math.hypot(innerWidth, innerHeight) / 18, duration: .7, ease: 'power3.in' }, 1.75)
-      .to('#hline', { opacity: 0, duration: .2 }, 1.9);
+      .to('#handSpark', { scale: 3, rotate: 90, duration: .4, ease: 'power2.in' }, 1.3)
+      .to('#burst', { scale: () => Math.hypot(innerWidth, innerHeight) / 16, duration: .7, ease: 'power3.in' }, 1.45)
+      .fromTo('#hline', { opacity: 0, y: 50 }, { opacity: 1, y: 0, duration: .4, ease: 'power3.out' }, 2.0)
+      .to('#hline', { y: -30, duration: .4 }, 2.4);
     return () => {};
   });
   mm.add('(max-width: 900px)', () => {
