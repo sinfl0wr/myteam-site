@@ -328,8 +328,8 @@ p{margin:0;max-width:68ch}
   .stage{flex:none;min-height:64px}
   .stage .nm{writing-mode:horizontal-tb;rotate:none;left:18px;bottom:auto;top:20px}
   .stage .in{position:relative;inset:auto;min-width:0;display:none;padding:22px 20px 26px;gap:16px}
-  .stage.open .in,.stage.closing .in{display:flex}
-  .stage .in{will-change:height}
+  .stage.open .in{display:flex}
+  .stage.open .nm{opacity:0;transition:none}
   .stage .num{font-size:64px;right:16px;top:14px}
   .row{display:flex;flex-direction:column;margin:0}
   .act{grid-template-columns:1fr;order:-1}
@@ -588,7 +588,6 @@ const animStage = (b) => {
   if (!window.gsap || reduce) return;
   const inn = b.querySelector('.in');
   const tl = gsap.timeline();
-  if (matchMedia('(max-width:900px)').matches) { gsap.killTweensOf(inn); tl.fromTo(inn, { height: 0 }, { height: () => inn.scrollHeight, duration: .45, ease: 'power2.inOut', clearProps: 'height' }); }
   tl.fromTo(b.querySelector('.num'), { xPercent: 60, opacity: 0, rotate: 12 }, { xPercent: 0, opacity: .18, rotate: 0, duration: .8, ease: 'expo.out' }, .15)
     .fromTo(b.querySelector('.in p'), { y: 26, opacity: 0 }, { y: 0, opacity: 1, duration: .6, ease: 'power3.out' }, .34)
     .fromTo(b.querySelector('.bar'), { scaleX: 0 }, { scaleX: 1, duration: .9, ease: 'power2.inOut' }, .1);
@@ -596,13 +595,19 @@ const animStage = (b) => {
 stages.forEach(b => b.addEventListener('click', () => {
   if (b.classList.contains('open')) return;
   const mob = matchMedia('(max-width:900px)').matches && window.gsap && !reduce;
+  /* телефон: FLIP — раскладка меняется сразу, этапы и блок ниже доезжают через transform (без пересчёта высоты в каждом кадре) */
+  const flip = mob ? [...stages, b.closest('section') && b.closest('section').nextElementSibling].filter(Boolean) : [];
+  flip.forEach(e => gsap.killTweensOf(e, 'y'));
+  const y0 = flip.map(e => e.getBoundingClientRect().top - (gsap.getProperty(e, 'y') || 0));
   stages.forEach(x => {
-    const on = x === b, was = x.classList.contains('open');
+    const on = x === b;
     x.classList.toggle('open', on); x.setAttribute('aria-expanded', on);
     if (!on && window.gsap) gsap.set(x.querySelector('.bar'), { scaleX: 0 });
-    if (mob && was && !on) { const xi = x.querySelector('.in'); gsap.killTweensOf(xi); x.classList.add('closing'); const h0 = xi.offsetHeight; gsap.fromTo(xi, { height: h0 }, { height: 0, duration: .45, ease: 'power2.inOut', onComplete: () => { x.classList.remove('closing'); gsap.set(xi, { clearProps: 'height' }); } }); }
-    if (on) x.classList.remove('closing');
   });
+  if (mob) {
+    gsap.set(flip, { y: 0 });
+    flip.forEach((e, i) => { const d = y0[i] - e.getBoundingClientRect().top; if (Math.abs(d) > 1) gsap.fromTo(e, { y: d }, { y: 0, duration: .5, ease: 'power3.out', force3D: true, clearProps: 'transform' }); });
+  }
   animStage(b);
 }));
 
