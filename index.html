@@ -196,7 +196,7 @@ p{margin:0;max-width:68ch}
 .who .head{grid-column:1/13;display:flex;align-items:baseline;justify-content:space-between;gap:24px}
 .who h2{font-size:var(--s-l)}
 .who .count{font:800 var(--s-t)/1.2 var(--f-text);white-space:nowrap}
-.who .say em{font-style:italic}.mb{display:none}
+.who .say em{font-style:italic}.mb{display:none}.m{display:none}
 .who .say{grid-column:1/7;margin-top:24px;font:800 var(--s-st)/1.25 var(--f-text)}
 .clients{grid-column:1/8;margin-top:clamp(40px,5vw,72px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;list-style:none;padding:0}
 .clients li{display:flex;flex-direction:column;gap:22px;padding:clamp(24px,2.4vw,36px);background:rgba(31,22,16,.1);min-height:440px;transition:background .35s,transform .35s var(--ease)}
@@ -348,6 +348,17 @@ p{margin:0;max-width:68ch}
   .tile p{margin-top:4px}
   .dance{width:62vw;margin:28px auto 0}
   .clients{row-gap:14px}
+  /* лёгкая мобилка 2 */
+  .d,.dx{display:none}.m{display:block}
+  .ch{min-height:0}
+  .clients li{min-height:0;gap:14px}
+  .clients{row-gap:20px}
+  .tiles{row-gap:34px}
+  .pillars{gap:44px}
+  .foot{min-height:0;padding:56px var(--m) 96px}
+  .foot .cols{margin-top:36px}
+  .foot .links{margin-top:28px}
+  .why .statement .w{opacity:1!important}
 }
 @media (prefers-reduced-motion:reduce){
   .btn--xl::before,.btn--xl::after,.btn--xl svg,.twinkle,.target .dot,.stories i::after,.funnel em{animation:none!important}
@@ -400,7 +411,8 @@ p{margin:0;max-width:68ch}
     <div class="grid">
       <h2 data-rise>Сильного не видно</h2>
       <p class="statement" id="statement" data-lines="Хороший продукт ещё не деньги.|Зарабатывает тот, кого замечают первым.">Хороший продукт ещё не деньги.<br>Зарабатывает тот, кого замечают первым.</p>
-      <p class="after" data-rise>Можно быть лучшим в своём деле, и об этом <em>никто не узнает</em>.<br>Наша работа в том, чтобы <strong>первыми заметили вас</strong>:<br>в ленте, в голове у клиента и в отчёте о продажах.</p>
+      <p class="after d" data-rise>Можно быть лучшим в своём деле, и об этом <em>никто не узнает</em>.<br>Наша работа в том, чтобы <strong>первыми заметили вас</strong>:<br>в ленте, в голове у клиента и в отчёте о продажах.</p>
+      <p class="after m" data-rise>Можно быть лучшим в своём деле, и об этом <em>никто не узнает</em>.<br>Мы делаем так, чтобы <strong>первыми заметили вас</strong>.</p>
     </div>
     <div class="target" aria-hidden="true"><svg id="rings" viewBox="0 0 600 600"><use href="#target"/></svg><span class="dot"></span></div>
   </section>
@@ -416,23 +428,23 @@ p{margin:0;max-width:68ch}
       <div class="tiles" data-stagger>
         <article class="tile">
           <div class="face f-mustard"><svg class="mark" style="--star:var(--cream)" aria-hidden="true"><use href="#mark"/></svg></div>
-          <h3>Упаковка</h3><p><strong>Позиционирование, образ, оффер, визуал.</strong><br>Кто вы, для кого и <em>почему именно вы</em>.</p>
+          <h3>Упаковка</h3><p class="d"><strong>Позиционирование, образ, оффер, визуал.</strong><br>Кто вы, для кого и <em>почему именно вы</em>.</p><p class="m"><strong>Позиционирование, образ, оффер.</strong></p>
         </article>
         <article class="tile tile--wide">
           <div class="face f-brown"><div class="stories" aria-hidden="true"><i></i><i></i><i></i></div></div>
-          <h3>Контент</h3><p><strong>Reels, сторис, подкасты, YouTube:</strong><br>идеи, сценарии, съёмка и монтаж <em>силами команды</em>.</p>
+          <h3>Контент</h3><p class="d"><strong>Reels, сторис, подкасты, YouTube:</strong><br>идеи, сценарии, съёмка и монтаж <em>силами команды</em>.</p><p class="m"><strong>Reels, сторис, подкасты, YouTube</strong> силами команды.</p>
         </article>
         <article class="tile">
           <div class="face f-sage"><div class="funnel" aria-hidden="true"><em></em><em style="--dx:20px"></em><em style="--dx:-14px"></em><b></b><b></b><b></b><b></b></div></div>
-          <h3>Воронка</h3><p><strong>Путь от первого касания до заявки:</strong><br>прогревы, лендинги, чат-боты, <em>автоворонки</em>.</p>
+          <h3>Воронка</h3><p class="d"><strong>Путь от первого касания до заявки:</strong><br>прогревы, лендинги, чат-боты, <em>автоворонки</em>.</p><p class="m"><strong>Прогревы, лендинги, чат-боты.</strong></p>
         </article>
         <article class="tile">
           <div class="face f-terra"><svg class="ring" viewBox="0 0 600 600" role="img" aria-label="Мишень: таргет и трафик"><use href="#target"/></svg></div>
-          <h3>Реклама</h3><p>Таргет и трафик, который считаем<br><strong>в заявках и деньгах</strong>, <br class="mb"><em>а не в охватах</em>.</p>
+          <h3>Реклама</h3><p class="d">Таргет и трафик, который считаем<br><strong>в заявках и деньгах</strong>, <br class="mb"><em>а не в охватах</em>.</p><p class="m">Трафик, который считаем <strong>в деньгах</strong>.</p>
         </article>
         <article class="tile">
           <div class="face f-mustard"><img class="stk" src="assets/sticker-brand.webp" width="540" height="659" alt="Стикер со штрихкодом: BRAND + TEAM = $$$" loading="lazy"></div>
-          <h3>Продажи</h3><p><strong>Ваш продукт</strong>, скрипты, отдел продаж,<br>CRM и цифры по каждому этапу:<br><em>где теряем людей и что усиливать.</em></p>
+          <h3>Продажи</h3><p class="d"><strong>Ваш продукт</strong>, скрипты, отдел продаж,<br>CRM и цифры по каждому этапу:<br><em>где теряем людей и что усиливать.</em></p><p class="m"><strong>Скрипты, отдел продаж, CRM.</strong></p>
         </article>
       </div>
     </div>
@@ -443,8 +455,8 @@ p{margin:0;max-width:68ch}
     <div class="grid">
       <h2 data-rise>Зарабатываем, когда зарабатываете вы</h2>
       <div class="pillars" id="pillars">
-        <div class="pillar"><p class="big">Партнёр, а не подрядчик</p><p class="small"><strong>Ваша прибыль — наша мотивация.</strong><br>Результат нужен нам так же, как вам.</p></div>
-        <div class="pillar"><p class="big">Всё считаем в деньгах</p><p class="small"><strong>Усиливаем то, что приносит выручку.</strong><br>Отключаем то, что нет.</p></div>
+        <div class="pillar"><p class="big">Партнёр, а не подрядчик</p><p class="small"><strong>Ваша прибыль — наша мотивация.</strong><span class="dx"><br>Результат нужен нам так же, как вам.</span></p></div>
+        <div class="pillar"><p class="big">Всё считаем в деньгах</p><p class="small"><strong>Усиливаем то, что приносит выручку.</strong><span class="dx"><br>Отключаем то, что нет.</span></p></div>
         <div class="pillar"><p class="big">Ваш успех — наш успех</p><p class="small">Каждый проект для нас —<br><strong>личный успех или провал.</strong></p></div>
       </div>
     </div>
@@ -496,7 +508,7 @@ p{margin:0;max-width:68ch}
       <div class="act" data-rise>
         <div class="txt">
           <h2>Твой ход</h2>
-          <p>Видите точки пересечения?<br>Давайте обсудим идеи и найдём возможности для совместной реализации.</p>
+          <p>Видите точки пересечения?<span class="dx"><br>Давайте обсудим идеи и найдём возможности для совместной реализации.</span></p>
           <div class="maker" id="maker">
             <p class="q">Кто вы?</p>
             <div class="chips" data-k="who"><button type="button" class="chip on" data-v="блогер">Блогер</button><button type="button" class="chip" data-v="предприниматель">Предприниматель</button></div>
@@ -660,7 +672,8 @@ if (window.gsap && window.ScrollTrigger && !reduce) {
   });
 
   /* why: words light up as you read, target turns */
-  gsap.to('#statement .w', { opacity: 1, stagger: .05, ease: 'none', scrollTrigger: { trigger: '#statement', start: 'top 80%', end: 'bottom 45%', scrub: true } });
+  ScrollTrigger.config({ ignoreMobileResize: true });
+  if (!matchMedia('(max-width:900px)').matches) gsap.to('#statement .w', { opacity: 1, stagger: .05, ease: 'none', scrollTrigger: { trigger: '#statement', start: 'top 80%', end: 'bottom 45%', scrub: true } });
   gsap.fromTo('#rings', { rotate: -25 }, { rotate: 20, ease: 'none', scrollTrigger: { trigger: '.why', start: 'top bottom', end: 'bottom top', scrub: true } });
   gsap.from('.target', { xPercent: 30, opacity: 0, duration: 1.2, ease: 'power3.out', scrollTrigger: { trigger: '.why', start: 'top 70%', once: true } });
 
