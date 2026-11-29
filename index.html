@@ -90,7 +90,7 @@ p{margin:0;max-width:68ch}
 .glow--b{/* taste-skill-ignore: brand glow */width:50vmax;height:50vmax;left:88%;top:90%;translate:-50% -50%;background:radial-gradient(closest-side,rgba(217,101,59,.35),transparent 70%)}
 .beam{position:absolute;left:-20%;width:140%;height:3px;background:var(--mustard);opacity:.55;filter:blur(6px);transform:rotate(-24deg);z-index:-1}
 .beam::after{content:"";position:absolute;inset:-1px 30% -1px 0;background:var(--cream);opacity:.5;filter:blur(2px)}
-.hero-col{position:absolute;left:clamp(20px,3.4vw,56px);top:17%;bottom:clamp(48px,8vh,90px);display:flex;flex-direction:column;align-items:flex-start;z-index:2}
+.hero-col{position:absolute;left:clamp(20px,3.4vw,56px);top:11%;bottom:clamp(64px,11vh,120px);display:flex;flex-direction:column;align-items:flex-start;z-index:2}
 .hero h1{position:relative;font-size:var(--s-xl);color:var(--cream)}
 .hero h1 .ln{display:block;overflow:hidden;padding-bottom:.04em}
 .hero h1 .ln>span{display:inline-block}
@@ -140,6 +140,8 @@ p{margin:0;max-width:68ch}
 .tile--wide{grid-column:span 2}
 .tile--wide .face{aspect-ratio:8/5}
 .tile h3{margin-top:14px;font:800 var(--s-h)/1.25 var(--f-text);text-transform:none;letter-spacing:0}
+.tile p strong,.clients p strong{font-weight:800}
+.tile p em,.clients p em{font-style:italic}
 .tile p{margin-top:6px;font-size:var(--s-t);line-height:1.5}
 .face>*{transition:transform .6s var(--ease)}
 .tile:hover .face>*{transform:scale(1.06) rotate(-2deg)}
@@ -377,28 +379,28 @@ p{margin:0;max-width:68ch}
     <div class="grid">
       <div class="lead" data-rise>
         <h2>Что мы делаем</h2>
-        <p>Не просто запускаем рекламу. Встраиваемся в процессы и усиливаем каждый этап, пока он не начнёт приносить деньги.</p>
+        <p>Не просто запускаем рекламу. Встраиваемся в процессы и усиливаем каждый этап,<br>пока он не начнёт приносить деньги.</p>
       </div>
       <div class="tiles" data-stagger>
         <article class="tile">
           <div class="face f-mustard"><svg class="mark" style="--star:var(--cream)" aria-hidden="true"><use href="#mark"/></svg></div>
-          <h3>Упаковка</h3><p>Позиционирование, образ, оффер, визуал. Кто вы, для кого и почему именно вы.</p>
+          <h3>Упаковка</h3><p><strong>Позиционирование, образ, оффер, визуал.</strong><br>Кто вы, для кого и <em>почему именно вы</em>.</p>
         </article>
         <article class="tile tile--wide">
           <div class="face f-brown"><div class="stories" aria-hidden="true"><i></i><i></i><i></i></div></div>
-          <h3>Контент</h3><p>Reels, сторис, подкасты, YouTube: идеи, сценарии, съёмка и монтаж силами команды.</p>
+          <h3>Контент</h3><p><strong>Reels, сторис, подкасты, YouTube:</strong> идеи, сценарии, съёмка и монтаж <em>силами команды</em>.</p>
         </article>
         <article class="tile">
           <div class="face f-sage"><div class="funnel" aria-hidden="true"><em></em><em style="--dx:20px"></em><em style="--dx:-14px"></em><b></b><b></b><b></b><b></b></div></div>
-          <h3>Воронка</h3><p>Путь от первого касания до заявки: прогревы, лендинги, чат-боты, автоворонки.</p>
+          <h3>Воронка</h3><p><strong>Путь от первого касания до заявки:</strong><br>прогревы, лендинги, чат-боты, <em>автоворонки</em>.</p>
         </article>
         <article class="tile">
           <div class="face f-terra"><svg class="ring" viewBox="0 0 600 600" role="img" aria-label="Мишень: таргет и трафик"><use href="#target"/></svg></div>
-          <h3>Реклама</h3><p>Таргет и трафик, который считаем в заявках и деньгах, а не в охватах.</p>
+          <h3>Реклама</h3><p>Таргет и трафик, который считаем<br><strong>в заявках и деньгах</strong>, <em>а не в охватах</em>.</p>
         </article>
         <article class="tile">
           <div class="face f-mustard"><img class="stk" src="assets/sticker-brand.webp" width="540" height="659" alt="Стикер со штрихкодом: BRAND + TEAM = $$$" loading="lazy"></div>
-          <h3>Продажи</h3><p>Ваш продукт, скрипты, отдел продаж, CRM и цифры по каждому этапу: где теряем людей и что усиливать.</p>
+          <h3>Продажи</h3><p><strong>Ваш продукт</strong>, скрипты, отдел продаж, CRM и цифры по каждому этапу:<br><em>где теряем людей и что усиливать.</em></p>
         </article>
       </div>
     </div>
@@ -411,7 +413,7 @@ p{margin:0;max-width:68ch}
       <div class="pillars" id="pillars">
         <div class="pillar"><p class="big">Партнёр, а не подрядчик</p><p class="small">Ваша прибыль — наша мотивация. Результат нужен нам так же, как вам.</p></div>
         <div class="pillar"><p class="big">Всё считаем в деньгах</p><p class="small">Усиливаем то, что приносит выручку. Отключаем то, что нет.</p></div>
-        <div class="pillar"><p class="big">Ваш успех — наш успех</p><p class="small">Каждый проект для нас — личный успех или провал.</p></div>
+        <div class="pillar"><p class="big">Ваш успех — наш успех</p><p class="small">Каждый проект для нас —<br>личный успех или провал.</p></div>
       </div>
     </div>
   </section>
@@ -430,11 +432,11 @@ p{margin:0;max-width:68ch}
   <section class="ch who" id="who" data-ink="#1F1610" data-bg="#7E9C82">
     <div class="grid">
       <div class="head" data-rise><h2>С кем работаем</h2></div>
-      <p class="say" data-rise>С блогерами и предпринимателями. Мы продюсируем людей, а не компании: ваше имя и есть бренд.</p>
+      <p class="say" data-rise>С блогерами и предпринимателями.<br>Мы продюсируем людей, а не компании:<br>ваше имя и есть бренд.</p>
       <ul class="clients" data-stagger>
-        <li><div class="top"><span class="b" style="color:var(--cream)"><svg aria-hidden="true"><use href="#mark"/></svg></span><h3>Блогеры</h3></div><p>Монетизируем аудиторию: свой продукт, воронка и продажи вместо разовых интеграций.</p>
+        <li><div class="top"><span class="b" style="color:var(--cream)"><svg aria-hidden="true"><use href="#mark"/></svg></span><h3>Блогеры</h3></div><p><strong>Монетизируем аудиторию:</strong><br>свой продукт, воронка и продажи <em>вместо разовых интеграций</em>.</p>
           <ul><li>Свой продукт под вашу аудиторию</li><li>Прогревы и запуски</li><li>Продажи без потери доверия подписчиков</li></ul></li>
-        <li><div class="top"><span class="b" style="color:var(--cream)"><svg aria-hidden="true"><use href="#mark"/></svg></span><h3>Предприниматели</h3></div><p>Строим личный бренд основателя: имя, которое приводит клиентов и партнёров в бизнес.</p>
+        <li><div class="top"><span class="b" style="color:var(--cream)"><svg aria-hidden="true"><use href="#mark"/></svg></span><h3>Предприниматели</h3></div><p><strong>Строим личный бренд основателя:</strong><br>имя, которое приводит <em>клиентов и партнёров</em> в бизнес.</p>
           <ul><li>Позиционирование и образ</li><li>Контент от первого лица</li><li>Заявки в бизнес через личный бренд</li></ul></li>
       </ul>
       <div class="dance"><img class="art" id="danceArt" src="assets/circle-cream.webp" width="1380" height="1412" alt="Хоровод: люди держатся за руки по кругу" loading="lazy"></div>
@@ -444,9 +446,9 @@ p{margin:0;max-width:68ch}
   <section class="ch how" id="how" data-ink="#2B1E16" data-bg="#EDE3D0">
     <div class="grid">
       <h2 data-rise>Как мы работаем</h2>
-      <p class="intro" data-rise>Пять шагов от первого разговора до масштаба. Нажмите на этап, чтобы открыть его.</p>
+      <p class="intro" data-rise>Пять шагов от первого разговора до масштаба.<br>Нажмите на этап, чтобы открыть его.</p>
       <div class="acc" id="acc" role="list">
-        <button class="stage st1 open" role="listitem" aria-expanded="true"><span class="nm">Знакомство</span><span class="bar" aria-hidden="true"></span><span class="in"><span class="num" aria-hidden="true">1</span><h3>Знакомство</h3><p>Созваниваемся и разбираемся: что вы продаёте, кому, сколько это приносит сейчас и куда хотите прийти.</p></span></button>
+        <button class="stage st1 open" role="listitem" aria-expanded="true"><span class="nm">Знакомство</span><span class="bar" aria-hidden="true"></span><span class="in"><span class="num" aria-hidden="true">1</span><h3>Знакомство</h3><p>Созваниваемся и разбираемся:<br>что вы продаёте, кому, сколько это приносит сейчас и куда хотите прийти.</p></span></button>
         <button class="stage st2" role="listitem" aria-expanded="false"><span class="nm">Разбор</span><span class="bar" aria-hidden="true"></span><span class="in"><span class="num" aria-hidden="true">2</span><h3>Разбор</h3><p>Смотрим соцсети, продукт, воронку и цифры. Находим места, где теряются люди и деньги.</p></span></button>
         <button class="stage st3" role="listitem" aria-expanded="false"><span class="nm">Стратегия</span><span class="bar" aria-hidden="true"></span><span class="in"><span class="num" aria-hidden="true">3</span><h3>Стратегия</h3><p>Вместе решаем, что упаковываем, какой контент снимаем, какую воронку строим<br>и как считаем результат.</p></span></button>
         <button class="stage st4" role="listitem" aria-expanded="false"><span class="nm">Запуск</span><span class="bar" aria-hidden="true"></span><span class="in"><span class="num" aria-hidden="true">4</span><h3>Запуск</h3><p>Команда берёт свою часть: контент, трафик, воронку, продажи.<br>Вы — свою: экспертизу и продукт.</p></span></button>
