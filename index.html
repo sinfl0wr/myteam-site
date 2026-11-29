@@ -104,7 +104,7 @@ p{margin:0;max-width:68ch}
 .hero-sub{margin:auto 0;max-width:44ch;font-size:var(--s-b);color:var(--cream);z-index:2}
 .hero-act{position:relative;display:flex;align-items:center;gap:clamp(24px,2.6vw,44px)}
 .promise{display:block;font:700 clamp(24px,2.2vw,34px)/1.1 var(--f-display);text-transform:uppercase;color:var(--cream)}
-.poster{position:absolute;right:6%;top:47%;width:min(20vw,330px);rotate:5deg;z-index:1;will-change:transform}
+.poster{position:absolute;right:6%;top:56%;translate:0 -50%;width:min(20vw,330px,34svh);rotate:5deg;z-index:1;will-change:transform}
 .poster img{width:100%;/* taste-skill-ignore: paper poster casts a shadow like on the slides */filter:drop-shadow(0 30px 40px rgba(0,0,0,.45))}
 .spark{position:absolute;width:var(--sz,64px);height:var(--sz,64px);pointer-events:none}
 .spark svg{width:100%;height:100%;overflow:visible}
@@ -290,6 +290,7 @@ p{margin:0;max-width:68ch}
   .hero-col{display:contents}
   .hero h1{order:1}.poster{order:2}.hero-sub{order:3;margin:0}.hero-act{order:4}
   .hero h1,.hero-sub,.hero-act,.poster{position:relative;left:auto;right:auto;top:auto;bottom:auto}
+  .poster{translate:none}
   .hero h1{font-size:min(10.2vw,84px)}
   .poster{width:min(56vw,300px);align-self:flex-end;margin:20px -6px 0 0;rotate:7deg}
   .hero-sub{margin-top:22px;font-size:var(--s-t);max-width:36ch}
