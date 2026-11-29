@@ -435,7 +435,7 @@ p{margin:0;max-width:68ch}
       <h2 data-rise>Сильного не видно</h2>
       <p class="statement" id="statement" data-lines="Хороший продукт / *ещё не деньги.*|Зарабатывает тот, / *кого замечают первым.*">Хороший продукт ещё не деньги.<br>Зарабатывает тот, кого замечают первым.</p>
       <p class="after d" data-rise>Можно быть лучшим в своём деле, и об этом <em>никто не узнает</em>.<br>Наша работа в том, чтобы <strong>первыми заметили вас</strong>:<br>в ленте, в голове у клиента и в отчёте о продажах.</p>
-      <p class="after m" data-rise>Можно быть лучшим в своём деле, <br>и об этом <em>никто не узнает</em>.<br>Мы делаем так, <br>чтобы <strong>первыми заметили вас</strong>.</p>
+      <p class="after m">Можно быть лучшим в своём деле, <br>и об этом <em>никто не узнает</em>.<br>Мы делаем так, <br>чтобы <strong>первыми заметили вас</strong>.</p>
     </div>
     <div class="target" aria-hidden="true"><svg id="rings" viewBox="0 0 600 600"><use href="#target"/></svg><span class="dot"></span></div>
   </section>
@@ -717,7 +717,9 @@ if (window.gsap && window.ScrollTrigger && !reduce) {
   /* why: words light up as you read, target turns */
   ScrollTrigger.config({ ignoreMobileResize: true });
   if (!matchMedia('(max-width:900px)').matches) gsap.to('#statement .w', { opacity: 1, stagger: .05, ease: 'none', scrollTrigger: { trigger: '#statement', start: 'top 80%', end: 'bottom 45%', scrub: true } });
-  else gsap.fromTo('#statement .w', { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: .6, stagger: .07, ease: 'power3.out', scrollTrigger: { trigger: '#statement', start: 'top 85%', once: true } });
+  else gsap.timeline({ scrollTrigger: { trigger: '#statement', start: 'top 85%', once: true } })
+    .fromTo('#statement .w', { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: .6, stagger: .07, ease: 'power3.out' })
+    .fromTo('.why .after.m', { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: .7, ease: 'power3.out' }, '-=.25');
   gsap.fromTo('#rings', { rotate: -25 }, { rotate: 20, ease: 'none', scrollTrigger: { trigger: '.why', start: 'top bottom', end: 'bottom top', scrub: true } });
   gsap.from('.target', { xPercent: 30, opacity: 0, duration: 1.2, ease: 'power3.out', scrollTrigger: { trigger: '.why', start: 'top 70%', once: true } });
 
