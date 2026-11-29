@@ -31,9 +31,9 @@
 html{scroll-padding-top:72px;-webkit-text-size-adjust:100%}
 html.lenis,html.lenis body{height:auto}
 .lenis.lenis-smooth{scroll-behavior:auto!important}
-html{overflow-x:hidden;overscroll-behavior-x:none;background:var(--grain),linear-gradient(var(--night),var(--night)) #342B24}
+html{overflow-x:hidden;overscroll-behavior:none;background:var(--grain),linear-gradient(var(--night),var(--night)) #342B24}
 .nsaf .tbar{display:none!important}
-body{margin:0;background:var(--grain),linear-gradient(var(--night),var(--night)) #342B24;color:var(--cream);font:400 var(--s-b)/1.55 var(--f-text);overflow-x:clip;-webkit-font-smoothing:antialiased}
+body{margin:0;overscroll-behavior:none;background:var(--grain),linear-gradient(var(--night),var(--night)) #342B24;color:var(--cream);font:400 var(--s-b)/1.55 var(--f-text);overflow-x:clip;-webkit-font-smoothing:antialiased}
 img{display:block;max-width:100%;height:auto}
 a{color:inherit}
 h1,h2,h3{margin:0;font-family:var(--f-display);font-weight:700;text-transform:uppercase;letter-spacing:-.01em;line-height:.95;text-wrap:balance}
@@ -91,8 +91,6 @@ p{margin:0;max-width:68ch}
 /* HERO */
 .hero{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:0;height:100svh;min-height:640px;padding:0;background:var(--night)}
 .panel{grid-column:1/13;position:relative;overflow:hidden;background-color:var(--night);border-radius:0;isolation:isolate}
-/* верх: зерно плавно уходит в гладкий #342B24 — нет шва с зоной оттяжки (зеркало .foot::after) */
-.panel::before{content:"";position:absolute;left:0;right:0;top:0;height:140px;z-index:-1;pointer-events:none;background:linear-gradient(#342B24 15%,rgba(52,43,36,0))}
 .glow{position:absolute;border-radius:50%;pointer-events:none;z-index:-1;filter:blur(10px)}
 .glow--a{/* taste-skill-ignore: brand glow from the carousel */width:85vmax;height:85vmax;left:42%;top:30%;translate:-50% -50%;background:radial-gradient(closest-side,rgba(232,176,74,.55),rgba(232,176,74,.12) 55%,transparent 72%)}
 .glow--b{/* taste-skill-ignore: brand glow */width:50vmax;height:50vmax;left:88%;top:90%;translate:-50% -50%;background:radial-gradient(closest-side,rgba(217,101,59,.35),transparent 70%)}
@@ -353,9 +351,9 @@ p{margin:0;max-width:68ch}
   .mcta{left:0!important;right:0!important;width:76%;margin:0 auto}
   .hdr{display:none}
   .hero{padding:0;background:var(--night)}
-  .panel{border-radius:0;padding:calc(28px + env(safe-area-inset-top)) 20px calc(28px + 100lvh - 100svh + env(safe-area-inset-bottom));min-height:100lvh}
-  .hero{min-height:100lvh}
-  .poster{width:min(56vw,300px,30svh);margin-top:auto!important;margin-bottom:auto!important;padding:16px 0}
+  .panel{border-radius:0;padding:calc(28px + env(safe-area-inset-top)) 20px calc(28px + var(--lvh,100lvh) - var(--svh,100svh) + env(safe-area-inset-bottom));min-height:var(--lvh,100lvh)}
+  .hero{min-height:var(--lvh,100lvh)}
+  .poster{width:min(56vw,300px,calc(var(--svh,100svh)*.3));margin-top:auto!important;margin-bottom:auto!important;padding:16px 0}
   .how{padding-bottom:0}
   .acc{margin-left:calc(var(--m)*-1);margin-right:calc(var(--m)*-1)}
   /* лёгкая мобилка 2 */
@@ -384,6 +382,7 @@ p{margin:0;max-width:68ch}
 </svg>
 
 <div class="curtain" id="curtain" aria-hidden="true"></div>
+<script>(()=>{let w=0;const r=document.documentElement,m=u=>{const d=document.createElement('div');d.style.cssText='position:fixed;top:0;left:0;width:0;visibility:hidden;pointer-events:none;height:100'+u;r.appendChild(d);const h=d.getBoundingClientRect().height;d.remove();return h},lock=()=>{if(innerWidth===w)return;w=innerWidth;r.style.setProperty('--lvh',m('lvh')+'px');r.style.setProperty('--svh',m('svh')+'px')};lock();addEventListener('resize',lock);addEventListener('orientationchange',()=>{w=0;setTimeout(lock,300)})})()</script>
 <script>if('scrollRestoration' in history)history.scrollRestoration='manual';if(!location.hash)scrollTo(0,0);addEventListener('pageshow',e=>{if(!location.hash&&!e.persisted)scrollTo(0,0)})</script>
 <script>if(/CriOS|FxiOS|EdgiOS|OPiOS|YaBrowser|GSA\//.test(navigator.userAgent))document.documentElement.classList.add('nsaf')</script>
 <div class="tbar" id="tbar" aria-hidden="true"></div>
