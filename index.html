@@ -605,6 +605,8 @@ stages.forEach(b => b.addEventListener('click', () => {
   const flip = mob ? [...stages, b.closest('section') && b.closest('section').nextElementSibling].filter(Boolean) : [];
   flip.forEach(e => gsap.killTweensOf(e, 'y'));
   const y0 = flip.map(e => e.getBoundingClientRect().top - (gsap.getProperty(e, 'y') || 0));
+  const prev = stages.find(x => x.classList.contains('open'));
+  if (prev && mob) gsap.killTweensOf(prev, 'boxShadow');
   stages.forEach(x => {
     const on = x === b;
     x.classList.toggle('open', on); x.setAttribute('aria-expanded', on);
@@ -612,7 +614,11 @@ stages.forEach(b => b.addEventListener('click', () => {
   });
   if (mob) {
     gsap.set(flip, { clearProps: 'transform' });
-    flip.forEach((e, i) => { const d = y0[i] - e.getBoundingClientRect().top; if (Math.abs(d) > 1) gsap.fromTo(e, { y: d }, { y: 0, duration: .5, ease: 'power3.out', force3D: true, clearProps: 'transform' }); });
+    const ds = flip.map((e, i) => y0[i] - e.getBoundingClientRect().top);
+    flip.forEach((e, i) => { if (Math.abs(ds[i]) > 1) gsap.fromTo(e, { y: ds[i] }, { y: 0, duration: .5, ease: 'power3.out', force3D: true, clearProps: 'transform' }); });
+    /* щель под свернувшейся карточкой заливаем её же цветом и сводим вместе с движением — выглядит как плавное схлопывание */
+    const j = flip.indexOf(prev), gap = j > -1 && flip[j + 1] ? ds[j + 1] - ds[j] : 0;
+    if (gap > 1) { const c = getComputedStyle(prev).backgroundColor; gsap.fromTo(prev, { boxShadow: `0 ${gap}px 0 0 ${c}` }, { boxShadow: `0 0px 0 0 ${c}`, duration: .5, ease: 'power3.out', clearProps: 'boxShadow' }); }
   }
   animStage(b);
 }));
