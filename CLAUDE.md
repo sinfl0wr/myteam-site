@@ -12,3 +12,6 @@
 - Один `index.html` + `vendor/` (GSAP, ScrollTrigger, Lenis) + `assets/`.
 - Бренд и правила сайта — в документе проекта claude/myteam-company-brand.md.
 - Мобилку проверять у себя: playwright + /usr/bin/google-chrome, эмуляция iPhone 13, локальный http.server. Егор смотрит в Chrome на айфоне и на маке; поведение панелей Safari/Chrome iOS видно только на настоящем айфоне.
+
+## Обязательно перед правками
+- Прочитать документ проекта claude/mobile-sites-playbook.md — правила плавности на телефоне, особенности айфона и правки Егора по вёрстке. Новые находки дописывать туда же.
