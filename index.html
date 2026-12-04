@@ -536,7 +536,7 @@ p{margin:0;max-width:68ch}
             <p class="q">Кто вы?</p>
             <div class="chips" data-k="who"><button type="button" class="chip on" data-v="блогер">Блогер</button><button type="button" class="chip" data-v="предприниматель">Предприниматель</button><button type="button" class="chip" data-v="эксперт">Эксперт</button></div>
             <p class="q">Что нужно?</p>
-            <div class="chips" data-k="goal"><button type="button" class="chip on" data-v="монетизироваться">Монетизировать</button><button type="button" class="chip" data-v="запустить свой продукт">Запустить продукт</button><button type="button" class="chip" data-v="масштабироваться">Масштабироваться</button></div>
+            <div class="chips" data-k="goal"><button type="button" class="chip on" data-v="монетизировать аудиторию">Монетизировать аудиторию</button><button type="button" class="chip" data-v="запустить свой продукт">Запустить продукт</button><button type="button" class="chip" data-v="масштабироваться">Масштабироваться</button></div>
             <a class="btn btn--dark btn--dm mag" id="dm" href="https://ig.me/m/myteam.company" target="_blank" rel="noopener">Написать в директ <svg aria-hidden="true"><use href="#arrow"/></svg></a>
             <p class="note" id="note" aria-live="polite">Сообщение скопируется само, <br class="mb">в директе просто вставьте его.</p>
           </div>
@@ -646,7 +646,7 @@ function draw(name, animate) {
     gsap.fromTo('#sticker', { scale: .94 }, { scale: 1, duration: .6, ease: 'back.out(3)' });
   }
 }
-const pick = { who: 'блогер', goal: 'монетизироваться' };
+const pick = { who: 'блогер', goal: 'монетизировать аудиторию' };
 $$('.chips').forEach(g => g.addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b) return; $$('.chip', g).forEach(x => x.classList.toggle('on', x === b)); pick[g.dataset.k] = b.dataset.v; }));
 const msg = () => `Привет! Я ${pick.who}, хочу ${pick.goal}. Пишу с сайта MyTeam.`;
 const toDM = async () => { try { await navigator.clipboard.writeText(msg()); note.innerHTML = 'Сообщение скопировано. <br class="mb">Вставьте его в директ и отправьте.'; } catch { note.textContent = 'Напишите в директ: ' + msg(); } };
